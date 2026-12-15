@@ -220,7 +220,7 @@ function previewCall(q){
   const g=store.get("demo3",null)||{results:blank(),oz:null,locked:false,entries:[]};
   if(q.action=="enter"){if(g.locked)throw Error("Entries are closed.");const e={name:q.name,group:q.group,oz:q.oz,picks:q.picks,mine:true},i=g.entries.findIndex(x=>x.mine);i<0?g.entries.push(e):g.entries[i]=e}
   if(q.action=="publish"){g.results=q.results;g.oz=q.oz;g.locked=q.locked||q.results.some(r=>r!=null)}
-  store.set("demo3",g);return{ok:true,names:PREVIEW_NAMES,closes:"2027-01-05T00:00:00-06:00",reveals:["2027-02-01T18:00-06:00","2027-02-15T18:00-06:00","2027-03-01T18:00-06:00","2027-03-15T18:00-05:00","2027-04-01T18:00-05:00","2027-04-15T18:00-05:00"].map(Date.parse),plan:g.results,...g,locked:g.locked||Date.now()>=Date.parse("2027-01-05T00:00:00-06:00")}}
+  store.set("demo3",g);return{ok:true,names:PREVIEW_NAMES,closes:"2027-01-04T00:00:00-06:00",reveals:["2027-02-01T18:00-06:00","2027-02-15T18:00-06:00","2027-03-01T18:00-06:00","2027-03-15T18:00-05:00","2027-04-01T18:00-05:00","2027-04-15T18:00-05:00"].map(Date.parse),plan:g.results,...g,locked:g.locked||Date.now()>=Date.parse("2027-01-04T00:00:00-06:00")}}
 async function call(action,data={}){
   const q={action,id,...data};if(!API_URL)return previewCall(q);
   let r;try{r=await(await fetch(API_URL,{method:"POST",body:JSON.stringify(q),signal:AbortSignal.timeout(30000)})).json()}catch{throw Error("Couldn't reach the bracket. Check your connection and try again.")}
