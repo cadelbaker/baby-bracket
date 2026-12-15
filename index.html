@@ -321,7 +321,7 @@ function draw(){
   if(S?.locked&&!over())$("sub").textContent="The brackets are locked. Each round knocks out more names, and the Final Four and final come together to reveal the winner.";
   if(over())$("sub").textContent=S.oz?`Born at ${wt(S.oz)}. Here's who saw it coming.`:"Here's who saw it coming. The birth weight will settle any ties.";
   $("bh").textContent=mode=="parents"?"Plan the reveals":mode=="view"?viewing.name+"'s bracket":"Your bracket";
-  $("bp").textContent=mode=="parents"?"Mark who survives each matchup. Players can't see this until each round's date.":mode=="view"?"Green is a correct call. Red is a name that is already out.":!S?"Loading names…":S.locked?(mine?"Entries are closed, so this is final.":"Entries are closed. Open anyone's bracket from the Standings tab."):"One side finds our girl name and the other finds our boy name. The final reveals which one we need.";
+  $("bp").textContent=mode=="parents"?"Mark who survives each matchup. Players can't see this until each round's date.":mode=="view"?"Green is a correct call. Red is a name that is already out.":!S?"Loading names…":S.locked?(mine?"Entries are closed, so this is final.":"Entries are closed. Open anyone's bracket from the Standings tab."):"One side finds our girl name and the other finds our boy name. All seeds are randomized.";
   $("back").hidden=mode!="view";
   $("parents").hidden=location.hash!="#parents"&&mode!="parents";$("enter").hidden=!open||!$("parents").hidden;
   $("eh").textContent=mine?"You're in, "+mine.name:"Enter your bracket";$("send").textContent=mine?"Save changes":"Enter bracket";
