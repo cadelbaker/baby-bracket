@@ -89,8 +89,7 @@ label.ck{display:flex;align-items:center;gap:10px;min-height:44px}.ck input{widt
 .slot em{flex:1;height:8px;border-radius:4px;background:#d3d7dc;margin-left:4px}.slot em+u{display:none}
 .slot u{margin-left:auto;flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--blue);display:grid;place-items:center;text-decoration:none;font-size:13px;font-weight:700;line-height:1;color:#fff}
 .slot:disabled{cursor:default;pointer-events:none}
-#pic{position:fixed;inset:0;z-index:18;display:grid;place-items:center;background:#000b;cursor:pointer;animation:pic .35s ease-out}#pic img{width:100vw;height:100vh;height:100dvh;object-fit:contain;display:block}@keyframes pic{from{opacity:0;transform:scale(.85)}}
-#tip{position:fixed;z-index:15;width:max-content;max-width:250px;background:var(--bar);color:#fff;border-radius:6px;padding:8px 12px;font-size:14px;line-height:1.35;pointer-events:none;box-shadow:0 2px 8px #1d212955}#tip b{display:block;font-size:15px}
+#tip{position:fixed;z-index:15;width:max-content;max-width:250px;background:var(--bar);color:#fff;border-radius:6px;padding:8px 12px;font-size:14px;line-height:1.35;pointer-events:none;box-shadow:0 2px 8px #1d212955}#tip b{display:block;font-size:15px}#tip img{display:block;width:226px;height:161px;object-fit:cover;border-radius:4px;margin:5px 0 3px}
 .slot:disabled:not([aria-pressed=true]) u{visibility:hidden}.slot:not(:disabled):hover{background:#f1f5fb}
 .slot[aria-pressed=true]{font-weight:700}.slot[aria-pressed=true] u{background:var(--blue)}.slot[aria-pressed=true] u::after{content:"✓"}
 .slot.ok u{background:var(--ok)!important;border-color:var(--ok)}.slot.bad u{background:var(--red)!important;border-color:var(--red)}.slot.bad u::after{content:"✕"!important}.slot.bad span{text-decoration:line-through;color:var(--dim)}
@@ -176,7 +175,7 @@ const ABOUT = {
   rose:"The flower. Also traces back to a Germanic name meaning fame.",
   reese:"From the Welsh name Rhys, meaning ardor or enthusiasm.",
   sage:"From the Latin for wise. Also the herb.",
-  bradley:"English place name meaning broad clearing.",
+  bradley:{photo:"bradley.jpg",alt:"A smiling man in an orange pullover above a scoreboard reading Iowa 59, Illinois 71"}, // a picture instead of words
   morgan:"Welsh, often linked to the sea.",
   rowan:"Irish, meaning little red one. Also the tree with bright red berries.",
   brooks:"English surname for someone who lived by a brook.",
@@ -207,10 +206,6 @@ const ABOUT = {
   charles:"From a Germanic word for free man.",
   liam:"Irish short form of William.",
   simon:"Greek form of the Hebrew Simeon, meaning he has heard."
-};
-// A picture that fills the screen when someone picks this name as champion.
-const SURPRISE = {
-  bradley:{file:"bradley.jpg",alt:"A smiling man in an orange pullover above a scoreboard reading Iowa 59, Illinois 71"}
 };
 /* ======================================================= */
 {
@@ -345,7 +340,7 @@ function showTip(b,ms){
   clearTimeout(tipTimer);if(ms)tipTimer=setTimeout(hideTip,ms);
   const t=$("tip");if(tipFor==b&&t.dataset.n==name)return;
   tipFor?.removeAttribute("aria-describedby");tipFor=b;b.setAttribute("aria-describedby","tip");t.dataset.n=name;
-  t.innerHTML=`<b>${esc(name)}</b>${esc(text)}`;t.hidden=false;
+  t.innerHTML=`<b>${esc(name)}</b>${text.photo?`<img src="${esc(text.photo)}" alt="${esc(text.alt)}" width="226" height="161">`:esc(text)}`;t.hidden=false;
   const c=b.closest(".mc").getBoundingClientRect(),w=t.offsetWidth,h=t.offsetHeight,top=document.querySelector("nav").getBoundingClientRect().bottom;
   t.style.left=Math.max(8,Math.min(innerWidth-w-8,c.left+c.width/2-w/2))+"px";t.style.top=(c.top-h-6>Math.max(0,top)?c.top-h-6:c.bottom+6)+"px"}
 const slotAt=e=>{const mc=e.target.closest?.(".mc");return mc?[...mc.querySelectorAll(".slot")].find(b=>{const q=b.getBoundingClientRect();return e.clientY>=q.top&&e.clientY<q.bottom}):null};
@@ -368,21 +363,13 @@ function confetti(girl){
     for(const b of bits){const y=b.y+b.v*e;if(y>h+20)continue;live=true;x.save();x.translate(b.x+Math.sin(e*2+b.p)*22,y);x.rotate(b.a+e*b.t);x.scale(1,Math.cos(e*b.t*1.6+b.p));x.fillStyle=b.c;x.fillRect(-b.s/2,-b.s*.3,b.s,b.s*.6);x.restore()}
     live&&e<9?requestAnimationFrame(step):c.remove()};
   requestAnimationFrame(step)}
-/* Confetti for any champion, plus a picture for names listed in SURPRISE */
-let picTimer;
-function hidePic(){clearTimeout(picTimer);document.getElementById("pic")?.remove()}
-function celebrate(v){hidePic();confetti(v<16);
-  const x=SURPRISE[S.names[v].toLowerCase()];if(!x)return;
-  const d=document.createElement("div"),i=new Image();d.id="pic";d.setAttribute("role","status");i.alt=x.alt;d.append(i);d.onclick=hidePic;
-  i.onload=()=>{document.body.append(d);picTimer=setTimeout(hidePic,5000)};i.src=x.file}
-addEventListener("keydown",e=>{if(e.key=="Escape")hidePic()});
 const keep=()=>{if(mode=="pick")store.set("picks",picks)};
 function setRound(r){round=r;drawBoard()}
 $("board").onclick=e=>{const b=e.target.closest(".slot");if(!b||b.disabled)return;const p=shown(),m=+b.dataset.m,v=pair(p,m)[b.dataset.i];
-  if(p[m]===v&&mode!="parents")return;hist.push([...p]);armed=false;p[m]=p[m]===v?null:v;tidy(p);keep();drawBoard();if(m==30&&mode=="pick")celebrate(v)};
+  if(p[m]===v&&mode!="parents")return;hist.push([...p]);armed=false;p[m]=p[m]===v?null:v;tidy(p);keep();drawBoard();if(m==30&&mode=="pick")confetti(v<16)};
 $("undo").onclick=()=>{const h=hist.pop();if(mode=="parents")results=h;else picks=h;keep();drawBoard()};
 $("reset").onclick=()=>{hist.push([...picks]);picks=blank();round=0;keep();drawBoard();go("bracket")}; // Undo brings the picks back
-$("rand").onclick=()=>{hist.push([...picks]);const had=picks[30]!=null;randomFill(picks);keep();drawBoard();if(!had)celebrate(picks[30])};
+$("rand").onclick=()=>{hist.push([...picks]);const had=picks[30]!=null;randomFill(picks);keep();drawBoard();if(!had)confetti(picks[30]<16)};
 $("tabs").onclick=e=>{const b=e.target.closest("button");if(b)setRound(+b.dataset.r)};
 $("next").onclick=()=>{if(picks.every(x=>x!=null)){setRound(4);return go("enter")};setRound(Math.min(4,round+1));go("bracket")};
 $("list").onclick=e=>{const n=e.target.dataset.n;if(n==null||mode=="parents")return;viewing=S.entries.find(x=>x.name==n);mode="view";round=0;show("bracket")};
@@ -429,6 +416,7 @@ function tick(){
   if(!left&&Date.now()-checked>6e4&&!document.hidden){checked=Date.now();setTimeout(refresh,1500+Math.random()*4000)}}
 async function refresh(){try{const n=await call("state");S=n;const me=S.entries.find(e=>e.mine);if(me&&S.locked)picks=[...me.picks];draw();tick()}catch{}}
 setInterval(tick,1000);
+Object.values(ABOUT).forEach(x=>{if(x.photo)new Image().src=x.photo}); // ready before the first hover
 async function load(){try{S=await call("state");const me=S.entries.find(e=>e.mine);
     if(me){setGroup();$("pname").value=me.name;fillWt("p",me.oz);drawScale();if(S.locked||picks.some(x=>x==null))picks=[...me.picks]}
     if(!API_URL){$("note").hidden=false;$("note").textContent="Preview: nothing leaves this device. Any passcode opens the Parents page, and rounds you save there show right away. ";const b=document.createElement("button");b.textContent="Clear everything";b.onclick=()=>{store.set("demo3",null);store.set("picks",blank());location.hash="";location.reload()};$("note").append(b)}else $("note").hidden=true;draw();tick()}
