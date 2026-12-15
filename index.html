@@ -111,7 +111,7 @@ label.ck{display:flex;align-items:center;gap:10px;min-height:44px}.ck input{widt
 @media(max-width:1199px){#heads,#sides{display:none}#tabs{display:flex;overflow-x:auto}#tabs button{flex:1 0 auto;padding-inline:14px}#board{--g:12px;grid-template-columns:repeat(2,minmax(0,1fr))}#mid,#semis{display:contents}.col.l{grid-column:1}.col.r{grid-column:2}#board [data-r]{grid-row:1}#board [data-r]:not(.on){display:none}
 .col h3{display:block;margin:0 0 6px;font-size:17px;font-weight:700;border-bottom:3px solid var(--girl);padding-bottom:4px}.col.r h3{border-color:var(--boy)}.slot,#fin .slot{min-height:44px;font-size:16px}
 #floor,#enter{grid-column:1/-1;max-width:460px;width:100%;margin:0 auto}#board #enter{grid-row:2;margin-top:12px}}
-@media(max-width:600px){.slot{padding-inline:8px;gap:5px}.mf{padding-inline:8px}.slot em{margin-left:4px}.tools{gap:8px}#prog{width:100%;text-align:left}#edit{width:100%;flex-wrap:nowrap}#edit .btn{padding:8px 10px;font-size:15px;flex:auto;white-space:nowrap}}
+@media(max-width:600px){.slot{padding-inline:8px;gap:5px}.mf{padding-inline:8px}.slot em{margin-left:4px}.tools{gap:8px}#prog{width:100%;text-align:left}#edit{width:100%;flex-wrap:nowrap}.wide{display:none}#edit{gap:8px}#edit .btn{padding:8px 10px;font-size:15px;flex:auto;white-space:nowrap}}
 </style>
 <section class="band vb" id="bracket">
 <div class="row top"><div><h2 id="bh">Your bracket</h2><p id="bp"></p></div><button class="btn line" id="back" hidden>Back to standings</button></div>
@@ -126,7 +126,7 @@ label.ck{display:flex;align-items:center;gap:10px;min-height:44px}.ck input{widt
 <label>Your name<input id="pname" maxlength="40" autocomplete="name" required></label>
 <label>Group<select id="pgroup" required></select></label><label id="newg" hidden>Name your group<input id="pnew" maxlength="30" autocomplete="off"></label><button class="btn" id="send">Enter bracket</button></form>
 <p class="msg" id="emsg" role="status"></p><p style="margin-top:10px">You can change your picks on this device until entries close<span id="when"></span>.</p></div></template>
-<div class="row tools vb"><div class="row" id="edit"><button class="btn line" id="rand">Fill in the rest</button><button class="btn line" id="undo">Undo</button><button class="btn" id="next">Next round</button></div><div id="prog"><span id="progt" aria-live="polite"></span><div id="meter"><i></i></div></div></div>
+<div class="row tools vb"><div class="row" id="edit"><button class="btn line" id="rand"><span>Fill <span class="wide">in the </span>rest</span></button><button class="btn line" id="undo">Undo</button><button class="btn line" id="reset">Reset</button><button class="btn" id="next">Next round</button></div><div id="prog"><span id="progt" aria-live="polite"></span><div id="meter"><i></i></div></div></div>
 
 <style>
 #results{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:16px;align-items:start;padding-bottom:32px}@media(max-width:900px){#results{grid-template-columns:minmax(0,1fr)}}body:not([data-view=scores]) #results{display:none}
@@ -260,7 +260,7 @@ function drawBoard(){
   $("progt").textContent=mode=="parents"?`${n} of 31 winners marked`:mode=="view"?"":`${n}/31 picks made`;
   if(S&&mode=="parents")$("plan").innerHTML=ROUNDS.map((x,r)=>{const z=START[r+1]-START[r],k=p.slice(START[r],START[r+1]).filter(v=>v!=null).length;return`<li><b>${x}</b>${k} of ${z} marked<br>${r<3?over()?"Public":[0,1].map(i=>`${SIDE[i]}: ${central(S.reveals[2*r+i],{...MD,hour:"numeric",minute:"2-digit"})}`).join("<br>"):over()?"Public":r==3?"Hidden until you publish the final":"You publish this one"}</li>`}).join("");
   $("pubb").textContent=p[30]!=null&&mode=="parents"&&!over()?"Publish the final":"Save";
-  $("edit").hidden=!can;$("rand").hidden=mode=="parents";$("rand").disabled=n==31;$("undo").disabled=!hist.length;
+  $("edit").hidden=!can;$("rand").hidden=$("reset").hidden=mode=="parents";$("reset").disabled=!n;$("rand").disabled=n==31;$("undo").disabled=!hist.length;
   const done=p.slice(START[round],START[round+1]).every(x=>x!=null);
   $("next").hidden=mode=="parents";$("next").disabled=n<31&&(!phone.matches||!done||round==4);$("next").textContent=n==31||!phone.matches?"Enter bracket":"Next round";
 }
@@ -363,6 +363,7 @@ function setRound(r){round=r;drawBoard()}
 $("board").onclick=e=>{const b=e.target.closest(".slot");if(!b||b.disabled)return;const p=shown(),m=+b.dataset.m,v=pair(p,m)[b.dataset.i];
   if(p[m]===v&&mode!="parents")return;hist.push([...p]);armed=false;p[m]=p[m]===v?null:v;tidy(p);keep();drawBoard();if(m==30&&mode=="pick")confetti(v<16)};
 $("undo").onclick=()=>{const h=hist.pop();if(mode=="parents")results=h;else picks=h;keep();drawBoard()};
+$("reset").onclick=()=>{hist.push([...picks]);picks=blank();round=0;keep();drawBoard();go("bracket")}; // Undo brings the picks back
 $("rand").onclick=()=>{hist.push([...picks]);const had=picks[30]!=null;randomFill(picks);keep();drawBoard();if(!had)confetti(picks[30]<16)};
 $("tabs").onclick=e=>{const b=e.target.closest("button");if(b)setRound(+b.dataset.r)};
 $("next").onclick=()=>{if(picks.every(x=>x!=null)){setRound(4);return go("enter")};setRound(Math.min(4,round+1));go("bracket")};
