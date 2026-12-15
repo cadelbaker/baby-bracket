@@ -46,7 +46,7 @@ nav a{flex:1 1 0;max-width:220px;color:#fff;text-decoration:none;font-weight:600
 @media(max-width:420px){#face{padding-inline:8px}#face::before,#face::after{box-shadow:none}#tiles{gap:4px;grid-template-columns:1fr 1fr 9px 1fr 9px 1fr}.hero #clockl{font-size:18px}.colon i{width:7px;height:7px}#tiles .colon{gap:11px;padding-top:18px}}
 @media(max-width:940px){.hero>.card{flex-direction:column;align-items:stretch;padding:16px}}
 </style>
-<div id="note" hidden></div>
+<div id="note" hidden></div><div id="tip" role="tooltip" hidden></div>
 <div id="brandbar"><svg viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(-20 32 32)"><circle cx="32" cy="32" r="29" fill="#f07f23"/><path d="M32 61A29 29 0 0 0 59 21Q56 50 32 61Z" fill="#d9640f"/><g fill="none" stroke="#121416" stroke-width="3"><circle cx="32" cy="32" r="29"/><path d="M32 3V61M3 32H61M12 11Q29 32 12 53M52 11Q35 32 52 53"/></g></g></svg><b id="brand"></b></div>
 <nav aria-label="Pages"><a href="#bracket">My bracket</a><a href="#scores">Standings</a><a href="#scoring">Scoring</a></nav>
 <header class="band hero vb"><div class="card"><div>
@@ -88,7 +88,9 @@ label.ck{display:flex;align-items:center;gap:10px;min-height:44px}.ck input{widt
 .slot i{font-style:normal;font-size:13px;color:var(--dim);width:16px;flex:none;text-align:right}.slot span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .slot em{flex:1;height:8px;border-radius:4px;background:#d3d7dc;margin-left:4px}.slot em+u{display:none}
 .slot u{margin-left:auto;flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--blue);display:grid;place-items:center;text-decoration:none;font-size:13px;font-weight:700;line-height:1;color:#fff}
-.slot:disabled{cursor:default}.slot:disabled:not([aria-pressed=true]) u{visibility:hidden}.slot:not(:disabled):hover{background:#f1f5fb}
+.slot:disabled{cursor:default;pointer-events:none}
+#tip{position:fixed;z-index:15;width:max-content;max-width:250px;background:var(--bar);color:#fff;border-radius:6px;padding:8px 12px;font-size:14px;line-height:1.35;pointer-events:none;box-shadow:0 2px 8px #1d212955}#tip b{display:block;font-size:15px}
+.slot:disabled:not([aria-pressed=true]) u{visibility:hidden}.slot:not(:disabled):hover{background:#f1f5fb}
 .slot[aria-pressed=true]{font-weight:700}.slot[aria-pressed=true] u{background:var(--blue)}.slot[aria-pressed=true] u::after{content:"✓"}
 .slot.ok u{background:var(--ok)!important;border-color:var(--ok)}.slot.bad u{background:var(--red)!important;border-color:var(--red)}.slot.bad u::after{content:"✕"!important}.slot.bad span{text-decoration:line-through;color:var(--dim)}
 .mf{display:flex;justify-content:space-between;font-size:13px;color:var(--dim);padding:1px 8px 0;white-space:nowrap}.mf b{color:var(--ok)}
@@ -148,11 +150,58 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:cen
 <footer class="band" style="padding-block:12px"><span id="foot"></span><a href="#parents" id="plink">Parents</a></footer>
 
 <script>
-/* ===== SETTINGS: the only lines you need to change ===== */
+/* ===== SETTINGS: the only part you need to change ===== */
 const API_URL = "https://script.google.com/macros/s/AKfycbzQ-eK6aL-IsEkY5XDKt9OQbKjhBAuAKa669ckZfMsA2ZpLPQ7nfuUcyui0R0xRYZuCzA/exec"; // paste your Google Apps Script web app address here
 const BABY = "Baby Baker";       // shown in the headings
 const LAST_NAME = "Baker";       // used for the announcement at the end
 const GROUPS = ["Baker Family", "Rhoades Family"];   // groups offered to everyone; players can add their own
+// Shown when someone hovers over a name. To add one, follow the same pattern; capitals don't matter.
+const ABOUT = {
+  margot:"French form of Margaret, from the Greek word for pearl.",
+  ivy:"English plant name. The evergreen vine is a symbol of loyalty.",
+  emma:"Germanic, meaning whole or universal.",
+  josephine:"French feminine form of Joseph, from Hebrew for \"he will add.\"",
+  nora:"Short form of Honora, from the Latin for honor, or of Eleanor. Long popular in Ireland.",
+  violet:"From the Latin viola, the purple flower.",
+  amelia:"From a Germanic root meaning work.",
+  june:"Named for the month, which honors the Roman goddess Juno.",
+  eleanor:"Old French, meaning uncertain. Made famous by Eleanor of Aquitaine.",
+  sadie:"Began as a nickname for Sarah, Hebrew for princess.",
+  clara:"Latin, meaning bright or clear.",
+  mae:"A spelling of May, the spring month. Also a pet form of Mary and Margaret.",
+  evelyn:"English, from the Norman name Aveline. The original meaning is uncertain.",
+  lucy:"From the Latin word for light.",
+  alice:"Old French, from a Germanic name meaning noble.",
+  rose:"The flower. Also traces back to a Germanic name meaning fame.",
+  brooks:"English surname for someone who lived by a brook.",
+  jackson:"English surname meaning son of Jack.",
+  henry:"Germanic, meaning ruler of the home.",
+  levi:"Hebrew, usually taken to mean joined.",
+  oliver:"From Old French, usually linked to the olive tree, a symbol of peace.",
+  miles:"Medieval English, origin uncertain. Often linked to the Latin for soldier.",
+  samuel:"Hebrew, meaning name of God or God has heard.",
+  harrison:"English surname meaning son of Harry.",
+  william:"Germanic, from the words for will and helmet.",
+  leo:"Latin for lion.",
+  quinn:"Irish surname meaning descendant of Conn.",
+  everett:"English surname from a Germanic name meaning brave as a wild boar.",
+  benjamin:"Hebrew, meaning son of the right hand.",
+  elliott:"English and Scottish surname, from a medieval form of Elijah.",
+  thomas:"From the Aramaic word for twin.",
+  grant:"Scottish surname, from the French grand, meaning tall or great.",
+  charlotte:"French feminine form of Charles, from a Germanic word for free man.",
+  hazel:"English name for the hazelnut tree and its golden-brown color.",
+  maeve:"Irish, often said to mean she who intoxicates. A warrior queen of legend.",
+  sydney:"English surname, probably from a place name meaning wide meadow or island.",
+  theodore:"Greek, meaning gift of God.",
+  jack:"Medieval English nickname for John, Hebrew for God is gracious.",
+  wesley:"English place name meaning western meadow.",
+  august:"From the Latin for great or venerable, like the month.",
+  owen:"Welsh, possibly a form of Eugene, meaning well born.",
+  charles:"From a Germanic word for free man.",
+  liam:"Irish short form of William.",
+  simon:"Greek form of the Hebrew Simeon, meaning he has heard."
+};
 /* ======================================================= */
 {
 const PREVIEW_NAMES="Charlotte Ivy Hazel Josephine Nora Violet Amelia June Eleanor Sadie Clara Maeve Evelyn Lucy Alice Rose Theodore Jack Henry Wesley Oliver Miles Samuel August William Leo Owen Everett Benjamin Elliott Thomas Charles".split(" ");
@@ -272,6 +321,25 @@ function draw(){
 
 const go=x=>$(x).scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
 const show=h=>{if(location.hash=="#"+h)route();else location.hash=h}; // switch tabs
+/* Name origins: on hover, on keyboard focus, and for a few seconds after a tap */
+let tipFor=null,tipTimer;
+function hideTip(){tipFor?.removeAttribute("aria-describedby");tipFor=null;$("tip").hidden=true;clearTimeout(tipTimer)}
+function showTip(b,ms){
+  const v=b&&S?pair(shown(),+b.dataset.m)[b.dataset.i]:null,name=v==null?"":S.names[v],text=ABOUT[name.toLowerCase()];
+  if(!text)return hideTip();
+  clearTimeout(tipTimer);if(ms)tipTimer=setTimeout(hideTip,ms);
+  const t=$("tip");if(tipFor==b&&t.dataset.n==name)return;
+  tipFor?.removeAttribute("aria-describedby");tipFor=b;b.setAttribute("aria-describedby","tip");t.dataset.n=name;
+  t.innerHTML=`<b>${esc(name)}</b>${esc(text)}`;t.hidden=false;
+  const c=b.closest(".mc").getBoundingClientRect(),w=t.offsetWidth,h=t.offsetHeight,top=document.querySelector("nav").getBoundingClientRect().bottom;
+  t.style.left=Math.max(8,Math.min(innerWidth-w-8,c.left+c.width/2-w/2))+"px";t.style.top=(c.top-h-6>Math.max(0,top)?c.top-h-6:c.bottom+6)+"px"}
+const slotAt=e=>{const mc=e.target.closest?.(".mc");return mc?[...mc.querySelectorAll(".slot")].find(b=>{const q=b.getBoundingClientRect();return e.clientY>=q.top&&e.clientY<q.bottom}):null};
+$("board").addEventListener("pointermove",e=>{if(e.pointerType=="mouse")showTip(slotAt(e))});
+$("board").addEventListener("pointerleave",e=>{if(e.pointerType=="mouse")hideTip()});
+$("board").addEventListener("pointerup",e=>{if(e.pointerType!="mouse"){const b=slotAt(e);if(b)setTimeout(()=>showTip(b,3500))}});
+$("board").addEventListener("focusin",e=>{if(e.target.matches(".slot:focus-visible"))showTip(e.target)});
+$("board").addEventListener("focusout",hideTip);
+addEventListener("scroll",hideTip,{passive:true});addEventListener("keydown",e=>{if(e.key=="Escape")hideTip()});
 /* Confetti when a champion is picked: pink for a girl name, blue for a boy name */
 let confettiRun=0;
 function confetti(girl){
