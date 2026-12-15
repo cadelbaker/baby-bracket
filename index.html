@@ -62,6 +62,7 @@ label{display:grid;gap:5px;font-weight:600}input:not([type=checkbox]){width:100%
 select{width:100%;min-height:44px;border:1px solid #a7afba;border-radius:4px;padding:6px 12px;background:#fff;color:var(--ink);font:inherit;font-size:16px}#gfl{display:flex;align-items:center;gap:10px;margin-top:14px;max-width:360px}#gfl select{flex:1}
 label.ck{display:flex;align-items:center;gap:10px;min-height:44px}.ck input{width:22px;height:22px;flex:none;accent-color:var(--blue)}
 .msg{margin-top:10px;font-weight:600}.msg:empty{display:none}
+.bad-oz{font-size:15px;color:var(--red)}.bad-oz:empty{display:none}input[aria-invalid=true]{border-color:var(--red)!important;box-shadow:0 0 0 1px var(--red)}
 .wt{display:flex;align-items:center;gap:8px}.wt input{flex:1}.wt span{flex:none}.grp{display:grid;gap:5px;font-weight:600}
 #plan{margin:14px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}#plan li{border-top:2px solid var(--bar);padding:8px 0}#plan b{display:block}
 @media(max-width:760px){form{grid-template-columns:minmax(0,1fr)}}
@@ -70,7 +71,7 @@ label.ck{display:flex;align-items:center;gap:10px;min-height:44px}.ck input{widt
 <section class="band vb" id="parents" hidden><div class="card"><h2>Parents only</h2>
 <form id="pf"><label>Passcode<input id="pass" type="password" autocomplete="off" required></label><button class="btn">Open</button></form>
 <div id="panel" hidden><p class="lede">In the bracket below, tap the name that survives each matchup. Tap it again to take it back. The first three rounds stay hidden until their reveal dates, so you can mark them early and change them until then. The Final Four stays hidden until the final. <b>The final goes public as soon as you publish it, along with everything before it.</b></p><ul id="plan"></ul>
-<form id="pub"><div class="grp" role="group" aria-label="Birth weight"><span>Birth weight, once the baby is here</span><span class="wt"><input id="blb" type="number" inputmode="numeric" min="1" max="15" step="1" aria-label="Pounds"><span>lb</span><input id="boz" type="number" inputmode="numeric" min="0" max="15" step="1" aria-label="Ounces"><span>oz</span></span></div><label class="ck"><input id="lock" type="checkbox">Close entries</label><button class="btn" id="pubb">Save</button></form></div>
+<form id="pub"><div class="grp" role="group" aria-label="Birth weight"><span>Birth weight, once the baby is here</span><span class="wt"><input id="blb" type="number" inputmode="numeric" min="1" max="15" step="1" aria-label="Pounds"><span>lb</span><input id="boz" type="number" inputmode="numeric" min="0" max="15" step="1" aria-label="Ounces"><span>oz</span></span><span class="bad-oz" id="bozm" role="alert"></span></div><label class="ck"><input id="lock" type="checkbox">Close entries</label><button class="btn" id="pubb">Save</button></form></div>
 <p class="msg" id="pmsg" role="status"></p></div></section>
 
 <style>
@@ -120,7 +121,7 @@ label.ck{display:flex;align-items:center;gap:10px;min-height:44px}.ck input{widt
 <div id="board"></div>
 </section>
 <template id="entry"><div id="enter" data-r="4"><h2 id="eh">Enter your bracket</h2>
-<form id="ef"><div class="grp" role="group" aria-label="Birth weight guess"><span>Tiebreaker: how much will the baby weigh?</span><span class="wt"><input id="plb" type="number" inputmode="numeric" min="1" max="15" step="1" aria-label="Pounds" required><span>lb</span><input id="poz" type="number" inputmode="numeric" min="0" max="15" step="1" aria-label="Ounces" required><span>oz</span></span></div>
+<form id="ef"><div class="grp" role="group" aria-label="Birth weight guess"><span>Tiebreaker: how much will the baby weigh?</span><span class="wt"><input id="plb" type="number" inputmode="numeric" min="1" max="15" step="1" aria-label="Pounds" required><span>lb</span><input id="poz" type="number" inputmode="numeric" min="0" max="15" step="1" aria-label="Ounces" required><span>oz</span></span><span class="bad-oz" id="pozm" role="alert"></span></div>
 <div><div id="scale" aria-hidden="true"><i id="track"></i><i id="norm"></i><span id="avg">Average</span><span id="me" hidden></span></div>
 <p>The average newborn is about 7 lb 8 oz and 20 inches long. The shaded range is considered normal.</p></div>
 <label>Your name<input id="pname" maxlength="40" autocomplete="name" required></label>
@@ -293,9 +294,9 @@ const firstMatch=k=>START[k>>1]+(k&1)*(START[(k>>1)+1]-START[k>>1])/2,SIDE=["Gir
 const nextReveal=()=>S.reveals.findIndex((t,k)=>S.results[firstMatch(k)]==null); // first one players haven't seen, or -1
 const wt=o=>o?`${Math.floor(o/16)} lb ${o%16} oz`:"";
 const readWt=k=>$(k+"lb").value===""?null:+$(k+"lb").value*16+ +$(k+"oz").value;
-const fillWt=(k,o)=>{$(k+"lb").value=o?Math.floor(o/16):"";$(k+"oz").value=o?o%16:""};
+const fillWt=(k,o)=>{$(k+"lb").value=o?Math.floor(o/16):"";$(k+"oz").value=o?o%16:"";checkOz(k)};
 const at=o=>Math.max(0,Math.min(100,(o-64)/128*100))+"%"; // scale runs from 4 to 12 lb
-function drawScale(){const o=readWt("p");$("me").hidden=!o;if(o)$("me").style.left=at(o)}
+function drawScale(){const o=$("poz").validity.customError?null:readWt("p");$("me").hidden=!o;if(o)$("me").style.left=at(o)}
 
 /* Groups: the ones in SETTINGS plus any that players have made */
 let groupFilter="";
@@ -380,7 +381,10 @@ $("scale").insertAdjacentHTML("beforeend",[4,6,8,10,12].map(l=>`<span class="t" 
 const setGroup=()=>{drawGroups();$("pgroup").value=groupOf(S.entries.find(e=>e.mine));$("pnew").value="";drawGroups()};
 $("pgroup").onchange=()=>{drawGroups();if(!$("newg").hidden)$("pnew").focus()};
 $("gf").onchange=()=>{groupFilter=$("gf").value;draw()};
-$("plb").oninput=$("poz").oninput=drawScale;
+/* Ounces stop at 15, since 16 make another pound */
+function checkOz(k){const el=$(k+"oz"),n=+el.value,bad=el.validity.badInput||el.value!==""&&(n<0||n>15||n%1!=0),text=bad?"Ounces must be a whole number from 0 to 15.":"";
+  el.setCustomValidity(text);el.setAttribute("aria-invalid",bad);if($(k+"ozm").textContent!=text)$(k+"ozm").textContent=text}
+$("plb").oninput=drawScale;$("poz").oninput=()=>{checkOz("p");drawScale()};$("boz").oninput=()=>checkOz("b");
 async function busy(form,msg,text,fn){const b=form.querySelector("button");b.disabled=true;$(msg).textContent=text;try{$(msg).textContent=await fn()}catch(e){$(msg).textContent=e.message}b.disabled=false}
 $("ef").onsubmit=e=>{e.preventDefault();const left=picks.filter(x=>x==null).length,own=$("pgroup").value=="+new",typed=$("pnew").value.trim(),group=own?(S?groups().find(g=>g.toLowerCase()==typed.toLowerCase()):"")||typed:$("pgroup").value;
   if(!S||left){$("emsg").textContent=S?`Your bracket still needs ${left} ${left==1?"pick":"picks"}.`:"The names are still loading.";return}
