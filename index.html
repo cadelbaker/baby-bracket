@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Baby Baker name bracket</title>
+<title>Baby Baker Name Bracket</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cg%20transform%3D%22rotate%28-20%2032%2032%29%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2229%22%20fill%3D%22%23f07f23%22/%3E%3Cpath%20d%3D%22M32%2061A29%2029%200%200%200%2059%2021Q56%2050%2032%2061Z%22%20fill%3D%22%23d9640f%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23121416%22%20stroke-width%3D%223%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2229%22/%3E%3Cpath%20d%3D%22M32%203V61M3%2032H61M12%2011Q29%2032%2012%2053M52%2011Q35%2032%2052%2053%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
 <meta name="robots" content="noindex">
 <meta name="description" content="32 names, one baby. Fill out your bracket and guess what we're naming Baby Baker.">
-<meta property="og:title" content="Baby Baker name bracket">
+<meta property="og:title" content="Baby Baker Name Bracket">
 <meta property="og:description" content="32 names, one baby. Fill out your bracket and guess the name.">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -48,12 +48,12 @@ nav a{flex:1 1 0;max-width:220px;color:#fff;text-decoration:none;font-weight:600
 </style>
 <div id="note" hidden></div><div id="tip" role="tooltip" hidden></div>
 <div id="brandbar"><svg viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(-20 32 32)"><circle cx="32" cy="32" r="29" fill="#f07f23"/><path d="M32 61A29 29 0 0 0 59 21Q56 50 32 61Z" fill="#d9640f"/><g fill="none" stroke="#121416" stroke-width="3"><circle cx="32" cy="32" r="29"/><path d="M32 3V61M3 32H61M12 11Q29 32 12 53M52 11Q35 32 52 53"/></g></g></svg><b id="brand"></b></div>
-<nav aria-label="Pages"><a href="#bracket">My bracket</a><a href="#scores">Standings</a><a href="#scoring">Scoring</a></nav>
+<nav aria-label="Pages"><a href="#bracket">My Bracket</a><a href="#scores">Standings</a><a href="#scoring">Scoring</a></nav>
 <header class="band hero vb"><div class="card"><div>
-<h1 id="title">Guess Baby Baker's name</h1>
+<h1 id="title">Guess Baby Baker's Name</h1>
 <p id="sub">Pick a winner for every matchup, and your champion is your guess at both the name and the gender.</p>
 <a class="btn" id="cta" href="#bracket">Fill out my bracket</a>
-<dl id="stats"><div><dt id="statl">Entries</dt><dd class="big" id="stat"></dd></div><div><dt>Brackets in</dt><dd class="big" id="count"></dd></div><div><dt>Your champion</dt><dd class="big" id="mych"></dd></div><div><dt>Your points</dt><dd class="big" id="mypts"></dd></div></dl>
+<dl id="stats"><div><dt id="statl">Entries</dt><dd class="big" id="stat"></dd></div><div><dt>Brackets In</dt><dd class="big" id="count"></dd></div><div><dt>Your Champion</dt><dd class="big" id="mych"></dd></div><div><dt>Your Points</dt><dd class="big" id="mypts"></dd></div></dl>
 </div><div id="clock" role="timer" hidden><div id="face"><p id="clockl"></p><div id="tiles" aria-hidden="true"></div></div></div></div></header>
 
 <style>
@@ -68,7 +68,7 @@ label.ck{display:flex;align-items:center;gap:10px;min-height:44px}.ck input{widt
 @media(max-width:760px){form{grid-template-columns:minmax(0,1fr)}}
 </style>
 <main>
-<section class="band vb" id="parents" hidden><div class="card"><h2>Parents only</h2>
+<section class="band vb" id="parents" hidden><div class="card"><h2>Parents Only</h2>
 <form id="pf"><label>Passcode<input id="pass" type="password" autocomplete="off" required></label><button class="btn">Open</button></form>
 <div id="panel" hidden><p class="lede">In the bracket below, tap the name that survives each matchup. Tap it again to take it back. The first three rounds stay hidden until their reveal dates, so you can mark them early and change them until then. The Final Four stays hidden until the final. <b>The final goes public as soon as you publish it, along with everything before it.</b></p><ul id="plan"></ul>
 <form id="pub"><div class="grp" role="group" aria-label="Birth weight"><span>Birth weight, once the baby is here</span><span class="wt"><input id="blb" type="number" inputmode="numeric" min="1" max="15" step="1" aria-label="Pounds"><span>lb</span><input id="boz" type="number" inputmode="numeric" min="0" max="15" step="1" aria-label="Ounces"><span>oz</span></span><span class="bad-oz" id="bozm" role="alert"></span></div><label class="ck"><input id="lock" type="checkbox">Close entries</label><button class="btn" id="pubb">Save</button></form></div>
@@ -115,12 +115,12 @@ label.ck{display:flex;align-items:center;gap:10px;min-height:44px}.ck input{widt
 @media(max-width:600px){.slot{padding-inline:8px;gap:5px}.mf{padding-inline:8px}.slot em{margin-left:4px}.tools{gap:8px}#prog{width:100%;text-align:left}#edit{width:100%;flex-wrap:nowrap}.wide{display:none}#edit{gap:8px}#edit .btn{padding:8px 10px;font-size:15px;flex:auto;white-space:nowrap}}
 </style>
 <section class="band vb" id="bracket">
-<div class="row top"><div><h2 id="bh">Your bracket</h2><p id="bp"></p></div><button class="btn line" id="back" hidden>Back to standings</button></div>
-<div id="sides"><span class="a">Girl names</span><span class="b">Boy names</span></div><div id="heads"></div>
+<div class="row top"><div><h2 id="bh">Your Bracket</h2><p id="bp"></p></div><button class="btn line" id="back" hidden>Back to standings</button></div>
+<div id="sides"><span class="a">Girl Names</span><span class="b">Boy Names</span></div><div id="heads"></div>
 <div id="tabs" role="group" aria-label="Rounds"></div>
 <div id="board"></div>
 </section>
-<template id="entry"><div id="enter" data-r="4"><h2 id="eh">Enter your bracket</h2>
+<template id="entry"><div id="enter" data-r="4"><h2 id="eh">Enter Your Bracket</h2>
 <form id="ef"><div class="grp" role="group" aria-label="Birth weight guess"><span>Tiebreaker: how much will the baby weigh?</span><span class="wt"><input id="plb" type="number" inputmode="numeric" min="1" max="15" step="1" aria-label="Pounds" required><span>lb</span><input id="poz" type="number" inputmode="numeric" min="0" max="15" step="1" aria-label="Ounces" required><span>oz</span></span><span class="bad-oz" id="pozm" role="alert"></span></div>
 <div><div id="scale" aria-hidden="true"><i id="track"></i><i id="norm"></i><span id="avg">Average</span><span id="me" hidden></span></div>
 <p>The average newborn is about 7 lb 8 oz and 20 inches long. The shaded range is considered normal.</p></div>
@@ -144,8 +144,8 @@ ol{list-style:none;margin:14px 0 0;padding:0}
 @media(max-width:600px){#list li{grid-template-columns:22px minmax(0,1.5fr) minmax(0,1fr) 36px 38px;gap:8px;padding-inline:4px}.card{padding:16px}}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;color:var(--dim);font-size:14px}footer a{color:inherit;padding:10px 0}
 </style>
-<div class="band" id="results"><section class="card" id="scores"><h2 id="sh">Who's playing</h2><p id="sp" class="lede"></p><label id="gfl">Group<select id="gf"></select></label><ol id="list"></ol></section>
-<section class="card" id="popular"><h2>Most popular picks</h2><p id="popp" class="lede"></p><div id="pops"></div></section></div>
+<div class="band" id="results"><section class="card" id="scores"><h2 id="sh">Who's Playing</h2><p id="sp" class="lede"></p><label id="gfl">Group<select id="gf"></select></label><ol id="list"></ol></section>
+<section class="card" id="popular"><h2>Most Popular Picks</h2><p id="popp" class="lede"></p><div id="pops"></div></section></div>
 <section class="band vc" id="scoring"><div class="card"><h2>Scoring</h2><p class="lede">Points per correct pick. A perfect bracket scores 800. Ties go to the closest guess at the baby's weight. Seeds are just for show.</p><ol id="steps"></ol></div></section>
 </main>
 <footer class="band" style="padding-block:12px"><span id="foot"></span><a href="#parents" id="plink">Parents</a></footer>
@@ -252,14 +252,14 @@ function drawBoard(){
   document.querySelectorAll(".slot").forEach(b=>{const m=+b.dataset.m,v=pair(p,m)[b.dataset.i],on=v!=null&&p[m]===v,res=S?.results[m],judged=mode!="parents"&&on&&res!=null;
     b.innerHTML=v==null||!S?"<em></em><u></u>":`<i>${SEED[v%16]}</i><span>${esc(S.names[v])}</span><u></u>`;v==null?b.setAttribute("aria-label","Empty"):b.removeAttribute("aria-label");b.disabled=!can||v==null;b.setAttribute("aria-pressed",on);
     b.className="slot "+(judged?res===v?" ok":" bad":"")});
-  document.querySelectorAll("#board [data-r]").forEach(c=>{const r=+c.dataset.r;c.classList.toggle("on",r==round);const h=c.querySelector("h3");if(h)h.textContent=c.classList.contains("l")?"Girl names":"Boy names"});
+  document.querySelectorAll("#board [data-r]").forEach(c=>{const r=+c.dataset.r;c.classList.toggle("on",r==round);const h=c.querySelector("h3");if(h)h.textContent=c.classList.contains("l")?"Girl Names":"Boy Names"});
   const todo=ROUNDS.findIndex((x,r)=>p.slice(START[r],START[r+1]).includes(null)),now=phone.matches?round:S?.locked&&mode!="parents"?(over()||nextReveal()<0?4:nextReveal()>>1):todo<0?4:todo;
   document.querySelectorAll("#tabs button").forEach((b,r)=>{b.setAttribute("aria-pressed",r==now);b.lastChild.innerHTML=!S?"":(r<3?`${central(S.reveals[2*r],MD)} and ${central(S.reveals[2*r+1],MD)}`:r==3?"With the final":"Date TBA")+`<br>${PTS[r]} pts`});
-  if(S)$("heads").innerHTML=[0,1,2,3,2,1,0].map((r,i)=>`<div class="${r==now||r==3&&now==4?"now":""}"><b>${r==3?"Final Four and final":ROUNDS[r]}</b><span>${r==3?`${PTS[3]} and ${PTS[4]} pts, date TBA`:`${central(S.reveals[2*r+(i>3)],MD)}, ${PTS[r]} pts`}</span></div>`).join("");
+  if(S)$("heads").innerHTML=[0,1,2,3,2,1,0].map((r,i)=>`<div class="${r==now||r==3&&now==4?"now":""}"><b>${r==3?"Final Four and Final":ROUNDS[r]}</b><span>${r==3?`${PTS[3]} and ${PTS[4]} pts, date TBA`:`${central(S.reveals[2*r+(i>3)],MD)}, ${PTS[r]} pts`}</span></div>`).join("");
   if(S)document.querySelectorAll(".mf").forEach(f=>{const m=+f.dataset.f,r=roundOf(m),k=2*r+(m-START[r]>=(START[r+1]-START[r])/2),w=S.results[m];
     const got=mode=="parents"||w==null?0:m==30?(p[30]==null?0:finalPts(p,w)):w===p[m]?PTS[r]:0;f.firstChild.textContent=got?`+${got} pts${m==30&&got<160?got==NAME_PTS?" for the name":" for the gender":""}`:"";f.lastChild.textContent=w!=null?"Revealed":r<3?central(S.reveals[k],{...MD,hour:"numeric"}):r==3?"With the final":"Date TBA"});
   const n=p.filter(x=>x!=null).length;
-  $("cl").textContent=mode=="parents"?"The name":mode=="view"?viewing.name+"'s champion":"Your champion";
+  $("cl").textContent=mode=="parents"?"The Name":mode=="view"?viewing.name+"'s Champion":"Your Champion";
   $("cn").textContent=p[30]==null||!S?"?":S.names[p[30]];
   $("meter").firstChild.style.width=n/31*100+"%";$("prog").hidden=mode=="view";document.querySelector(".tools").hidden=!can;
   $("mych").textContent=S&&picks[30]!=null?S.names[picks[30]]:"Not picked";
@@ -277,7 +277,7 @@ function drawPopular(){const total=S.entries.length;
   if(!S.locked||!total){$("pops").innerHTML="";return}
   const out=outNames();$("pops").innerHTML=[28,29].map((m,i)=>{const n={};S.entries.forEach(e=>n[e.picks[m]]=(n[e.picks[m]]||0)+1);
     const all=Object.entries(n).map(([v,k])=>[+v,k]).sort((a,b)=>b[1]-a[1]||S.names[a[0]].localeCompare(S.names[b[0]])),top=all.slice(0,3),tied=all.slice(3).filter(x=>x[1]==top[2][1]).length;
-    return`<div style="--c:var(--${i?"boy":"girl"})"><h3>${i?"Boy":"Girl"} names</h3><ol>${top.map(([v,k])=>`<li class="${out.has(v)?"out":""}"><span>${1+all.filter(x=>x[1]>k).length}</span><b>${esc(S.names[v])}</b><span>${k} of ${total} (${Math.round(k/total*100)}%)</span><u><i style="width:${k/total*100}%"></i></u></li>`).join("")}</ol>${tied?`<p>${tied} more ${tied==1?"name is":"names are"} tied for ${["first","second","third"][all.filter(x=>x[1]>top[2][1]).length]}.</p>`:""}</div>`}).join("")}
+    return`<div style="--c:var(--${i?"boy":"girl"})"><h3>${i?"Boy":"Girl"} Names</h3><ol>${top.map(([v,k])=>`<li class="${out.has(v)?"out":""}"><span>${1+all.filter(x=>x[1]>k).length}</span><b>${esc(S.names[v])}</b><span>${k} of ${total} (${Math.round(k/total*100)}%)</span><u><i style="width:${k/total*100}%"></i></u></li>`).join("")}</ol>${tied?`<p>${tied} more ${tied==1?"name is":"names are"} tied for ${["first","second","third"][all.filter(x=>x[1]>top[2][1]).length]}.</p>`:""}</div>`}).join("")}
 /* The final is worth 160: 120 if the baby's name won its side of your bracket, 40 if your champion is the right gender */
 const NAME_PTS=120,GENDER_PTS=40;
 const finalPts=(p,w)=>(p[w<16?28:29]===w?NAME_PTS:0)+((p[30]<16)==(w<16)?GENDER_PTS:0);
@@ -310,20 +310,20 @@ function drawGroups(){
   options($("gf"),[["",`Everyone (${S.entries.length})`],...used.map(g=>[g,`${g} (${S.entries.filter(e=>groupOf(e)==g).length})`])],groupFilter);$("gfl").hidden=!used.length}
 function draw(){
   drawBoard();const mine=S?.entries.find(e=>e.mine),open=S&&!S.locked;if(S)queueMicrotask(tick);
-  $("title").textContent=over()?`It's a ${S.results[30]<16?"girl":"boy"}! Meet ${S.names[S.results[30]]} ${LAST_NAME}`:`Guess ${BABY}'s name`;
-  $("foot").textContent=$("brand").textContent=BABY+" name bracket";$("stat").textContent=!S?"…":over()&&S.oz?"Final":over()?"Closed":!S.locked?closeDay(MD):nextReveal()<0?"Date TBA":SIDE[nextReveal()&1]+" "+central(S.reveals[nextReveal()],MD);$("statl").textContent=!S||over()?"Entries":open?"Entries close":nextReveal()<0?"Final reveal":"Next reveal";if(S)document.querySelectorAll("#steps small").forEach((e,r)=>e.textContent=r<3?S.results[firstMatch(2*r+1)]!=null?"Revealed":`Girls ${central(S.reveals[2*r],MD)}, boys ${central(S.reveals[2*r+1],MD)}`:over()?"Revealed":r==3?"Revealed with the final":"Date to be announced");if(S)$("when").textContent=` on ${closeDay({weekday:"long",month:"long",day:"numeric"})} at ${closeDay({hour:"numeric",minute:"2-digit"})} Central`;$("mypts").textContent=mine&&S.locked?score(mine).pts+" of 800":"0 of 800";
+  $("title").textContent=over()?`It's a ${S.results[30]<16?"Girl":"Boy"}! Meet ${S.names[S.results[30]]} ${LAST_NAME}`:`Guess ${BABY}'s Name`;
+  $("foot").textContent=$("brand").textContent=BABY+" Name Bracket";$("stat").textContent=!S?"…":over()&&S.oz?"Final":over()?"Closed":!S.locked?closeDay(MD):nextReveal()<0?"Date TBA":SIDE[nextReveal()&1]+" "+central(S.reveals[nextReveal()],MD);$("statl").textContent=!S||over()?"Entries":open?"Entries Close":nextReveal()<0?"Final Reveal":"Next Reveal";if(S)document.querySelectorAll("#steps small").forEach((e,r)=>e.textContent=r<3?S.results[firstMatch(2*r+1)]!=null?"Revealed":`Girls ${central(S.reveals[2*r],MD)}, boys ${central(S.reveals[2*r+1],MD)}`:over()?"Revealed":r==3?"Revealed with the final":"Date to be announced");if(S)$("when").textContent=` on ${closeDay({weekday:"long",month:"long",day:"numeric"})} at ${closeDay({hour:"numeric",minute:"2-digit"})} Central`;$("mypts").textContent=mine&&S.locked?score(mine).pts+" of 800":"0 of 800";
   $("cta").textContent=!S||open?(mine?"Change my bracket":"Fill out my bracket"):"See the standings";$("cta").hash=!S||open?"#bracket":"#scores";
   $("count").textContent=S?S.entries.length:"…";
   if(S?.locked&&!over())$("sub").textContent="The brackets are locked. Each round knocks out more names, and the Final Four and final come together to reveal the winner.";
   if(over())$("sub").textContent=S.oz?`Born at ${wt(S.oz)}. Here's who saw it coming.`:"Here's who saw it coming. The birth weight will settle any ties.";
-  $("bh").textContent=mode=="parents"?"Plan the reveals":mode=="view"?viewing.name+"'s bracket":"Your bracket";
+  $("bh").textContent=mode=="parents"?"Plan the Reveals":mode=="view"?viewing.name+"'s Bracket":"Your Bracket";
   $("bp").textContent=mode=="parents"?"Mark who survives each matchup. Players can't see this until each round's date.":mode=="view"?"Green is a correct call. Red is a name that is already out.":!S?"Loading names…":S.locked?(mine?"Entries are closed, so this is final.":"Entries are closed. Open anyone's bracket from the Standings tab."):"One side finds our girl name and the other finds our boy name. All seeds are randomized.";
   $("back").hidden=mode!="view";
   $("parents").hidden=location.hash!="#parents"&&mode!="parents";$("enter").hidden=!open||!$("parents").hidden;
-  $("eh").textContent=mine?"You're in, "+mine.name:"Enter your bracket";$("send").textContent=mine?"Save changes":"Enter bracket";
+  $("eh").textContent=mine?"You're In, "+mine.name:"Enter Your Bracket";$("send").textContent=mine?"Save changes":"Enter bracket";
   if(!S)return;
   drawPopular();drawGroups();const shownEntries=S.entries.filter(e=>!groupFilter||groupOf(e)==groupFilter);$("list").className=S.locked?"":"open";
-  if(!S.locked){$("sh").textContent="Who's playing";$("sp").textContent=S.entries.length?"Everyone's picks stay hidden until entries close.":"No brackets yet. Yours could be the first.";
+  if(!S.locked){$("sh").textContent="Who's Playing";$("sp").textContent=S.entries.length?"Everyone's picks stay hidden until entries close.":"No brackets yet. Yours could be the first.";
     $("list").innerHTML=shownEntries.map(e=>`<li class="${e.mine?"me":""}">${esc(e.name)}${e.group?`<small>${esc(groupOf(e))}</small>`:""}</li>`).join("");return}
   const t=shownEntries.map(score).sort((a,b)=>b.pts-a.pts||a.off-b.off||b.max-a.max||a.name.localeCompare(b.name));
   $("sh").textContent="Standings";$("sp").textContent="Tap a name to see that bracket. Max is the most points a player can still reach."+(S.oz?" Ties go to the closest weight guess.":"");
@@ -425,6 +425,6 @@ async function load(){try{S=await call("state");const me=S.entries.find(e=>e.min
     if(me){setGroup();$("pname").value=me.name;fillWt("p",me.oz);drawScale();if(S.locked||picks.some(x=>x==null))picks=[...me.picks]}
     if(!API_URL){$("note").hidden=false;$("note").textContent="Preview: nothing leaves this device. Any passcode opens the Parents page, and rounds you save there show right away. ";const b=document.createElement("button");b.textContent="Clear everything";b.onclick=()=>{store.set("demo3",null);store.set("picks",blank());location.hash="";location.reload()};$("note").append(b)}else $("note").hidden=true;draw();tick()}
   catch(e){$("note").hidden=false;$("note").textContent=e.message+" ";const b=document.createElement("button");b.textContent="Try again";b.onclick=load;$("note").append(b)}}
-document.title=BABY+" name bracket";route();load();
+document.title=BABY+" Name Bracket";route();load();
 }
 </script></body></html>
