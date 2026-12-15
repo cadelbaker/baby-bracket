@@ -139,7 +139,7 @@ ol{list-style:none;margin:14px 0 0;padding:0}
 #pops{display:grid;gap:22px;margin-top:16px}#pops:empty{display:none}#pops h3{margin:0;padding-bottom:5px;font-size:16px;font-weight:600;border-bottom:2px solid var(--c)}#pops ol{margin:0}
 #pops li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:4px 8px;align-items:baseline;padding:9px 0}#pops li b{font-weight:600}#pops li.out b{text-decoration:line-through;color:var(--dim)}
 #pops li u{grid-column:2/-1;height:6px;border-radius:3px;background:#e6e9ee;overflow:hidden}#pops li u i{display:block;height:100%;background:var(--c)}#pops li.out u i{opacity:.4}#pops p{font-size:14px;color:var(--dim);margin-top:4px}
-#scoring{padding-bottom:32px}#steps li{display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:10px 0}#steps small{display:block;font-size:14px;color:var(--dim)}#steps .big{font-size:26px}
+#scoring{padding-bottom:32px}#steps li{display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:10px 0}#steps small{display:block;font-size:14px;color:var(--dim)}#steps em{display:block;font-style:normal;font-size:15px}#steps .big{font-size:26px}
 @media(max-width:600px){#list li{grid-template-columns:22px minmax(0,1.5fr) minmax(0,1fr) 36px 38px;gap:8px;padding-inline:4px}.card{padding:16px}}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;color:var(--dim);font-size:14px}footer a{color:inherit;padding:10px 0}
 </style>
@@ -238,7 +238,7 @@ const col=(r,side)=>{const n=8>>r,s=START[r]+(side=="r"?n:0);return`<div class="
 $("board").innerHTML=[0,1,2].map(r=>col(r,"l")).join("")+`<div id="mid"><div id="floor" data-r="4"><div id="champ"><svg class="court" viewBox="0 0 346 150" preserveAspectRatio="none" aria-hidden="true"><rect x="1" y="1" width="344" height="148"/><path d="M173 1V13M173 137V149M1 14H28A61 61 0 0 1 28 136H1M345 14H318A61 61 0 0 0 318 136H345"/><g fill="#b9722f" fill-opacity=".28"><rect x="1" y="50" width="56" height="50"/><rect x="289" y="50" width="56" height="50"/></g><path d="M57 55A20 20 0 0 1 57 95M289 55A20 20 0 0 0 289 95"/><circle cx="173" cy="75" r="62"/><circle cx="17" cy="75" r="5"/><circle cx="329" cy="75" r="5"/></svg><span class="ball">${document.querySelector("#brandbar svg").outerHTML}</span><span id="cl"></span><div class="big" id="cn"></div></div><div id="fin">${cell(30)}</div></div><div id="semis">${col(3,"l")+col(3,"r")}</div></div>`+[2,1,0].map(r=>col(r,"r")).join("");
 $("mid").append($("entry").content);
 $("tabs").innerHTML=ROUNDS.map((r,i)=>`<button data-r="${i}"><b>${r}</b><span></span></button>`).join("");
-$("steps").innerHTML=ROUNDS.map((r,i)=>`<li><span class="big">${PTS[i]}</span><span>${r}<small></small></span></li>`).join("");
+$("steps").innerHTML=ROUNDS.map((r,i)=>`<li><span class="big">${PTS[i]}</span><span>${r}${i==4?"<em>120 if the baby's name won its side of your bracket, even if you picked the other gender. 40 if your champion is the right gender.</em>":""}<small></small></span></li>`).join("");
 const phone=matchMedia("(max-width:1199px)");
 
 function drawBoard(){
@@ -251,7 +251,7 @@ function drawBoard(){
   document.querySelectorAll("#tabs button").forEach((b,r)=>{b.setAttribute("aria-pressed",r==now);b.lastChild.innerHTML=!S?"":(r<3?`${central(S.reveals[2*r],MD)} and ${central(S.reveals[2*r+1],MD)}`:r==3?"With the final":"Date TBA")+`<br>${PTS[r]} pts`});
   if(S)$("heads").innerHTML=[0,1,2,3,2,1,0].map((r,i)=>`<div class="${r==now||r==3&&now==4?"now":""}"><b>${r==3?"Final Four and final":ROUNDS[r]}</b><span>${r==3?`${PTS[3]} and ${PTS[4]} pts, date TBA`:`${central(S.reveals[2*r+(i>3)],MD)}, ${PTS[r]} pts`}</span></div>`).join("");
   if(S)document.querySelectorAll(".mf").forEach(f=>{const m=+f.dataset.f,r=roundOf(m),k=2*r+(m-START[r]>=(START[r+1]-START[r])/2),w=S.results[m];
-    f.firstChild.textContent=mode!="parents"&&w!=null&&w===p[m]?`+${PTS[r]} pts`:"";f.lastChild.textContent=w!=null?"Revealed":r<3?central(S.reveals[k],{...MD,hour:"numeric"}):r==3?"With the final":"Date TBA"});
+    const got=mode=="parents"||w==null?0:m==30?(p[30]==null?0:finalPts(p,w)):w===p[m]?PTS[r]:0;f.firstChild.textContent=got?`+${got} pts${m==30&&got<160?got==NAME_PTS?" for the name":" for the gender":""}`:"";f.lastChild.textContent=w!=null?"Revealed":r<3?central(S.reveals[k],{...MD,hour:"numeric"}):r==3?"With the final":"Date TBA"});
   const n=p.filter(x=>x!=null).length;
   $("cl").textContent=mode=="parents"?"The name":mode=="view"?viewing.name+"'s champion":"Your champion";
   $("cn").textContent=p[30]==null||!S?"?":S.names[p[30]];
@@ -272,8 +272,13 @@ function drawPopular(){const total=S.entries.length;
   const out=outNames();$("pops").innerHTML=[28,29].map((m,i)=>{const n={};S.entries.forEach(e=>n[e.picks[m]]=(n[e.picks[m]]||0)+1);
     const all=Object.entries(n).map(([v,k])=>[+v,k]).sort((a,b)=>b[1]-a[1]||S.names[a[0]].localeCompare(S.names[b[0]])),top=all.slice(0,3),tied=all.slice(3).filter(x=>x[1]==top[2][1]).length;
     return`<div style="--c:var(--${i?"boy":"girl"})"><h3>${i?"Boy":"Girl"} names</h3><ol>${top.map(([v,k])=>`<li class="${out.has(v)?"out":""}"><span>${1+all.filter(x=>x[1]>k).length}</span><b>${esc(S.names[v])}</b><span>${k} of ${total} (${Math.round(k/total*100)}%)</span><u><i style="width:${k/total*100}%"></i></u></li>`).join("")}</ol>${tied?`<p>${tied} more ${tied==1?"name is":"names are"} tied for ${["first","second","third"][all.filter(x=>x[1]>top[2][1]).length]}.</p>`:""}</div>`}).join("")}
+/* The final is worth 160: 120 if the baby's name won its side of your bracket, 40 if your champion is the right gender */
+const NAME_PTS=120,GENDER_PTS=40;
+const finalPts=(p,w)=>(p[w<16?28:29]===w?NAME_PTS:0)+((p[30]<16)==(w<16)?GENDER_PTS:0);
 function score(e){let pts=0,max=0;const out=outNames();
-  e.picks.forEach((v,m)=>{const w=S.results[m],k=PTS[roundOf(m)];if(w!=null){if(w===v)pts+=k}else if(!out.has(v))max+=k});
+  const p=e.picks,last=S.results[30];
+  if(last!=null)pts+=finalPts(p,last);else max+=!out.has(p[30])?PTS[4]:!out.has(p[28])||!out.has(p[29])?NAME_PTS:GENDER_PTS;
+  p.slice(0,30).forEach((v,m)=>{const w=S.results[m],k=PTS[roundOf(m)];if(w!=null){if(w===v)pts+=k}else if(!out.has(v))max+=k});
   return{...e,pts,max:pts+max,off:S.oz?Math.abs(e.oz-S.oz):0}}
 // The last minute entries are open, in Central time
 const central=(t,o)=>new Date(t).toLocaleString("en-US",{...o,timeZone:"America/Chicago"}),MD={month:"short",day:"numeric"};
