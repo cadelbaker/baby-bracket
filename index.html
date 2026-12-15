@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Baby Baker name bracket</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cg%20transform%3D%22rotate%28-20%2032%2032%29%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2229%22%20fill%3D%22%23f07f23%22/%3E%3Cpath%20d%3D%22M32%2061A29%2029%200%200%200%2059%2021Q56%2050%2032%2061Z%22%20fill%3D%22%23d9640f%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23121416%22%20stroke-width%3D%223%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2229%22/%3E%3Cpath%20d%3D%22M32%203V61M3%2032H61M12%2011Q29%2032%2012%2053M52%2011Q35%2032%2052%2053%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
+<meta name="robots" content="noindex">
+<meta name="description" content="32 names, one baby. Fill out your bracket and guess what we're naming Baby Baker.">
+<meta property="og:title" content="Baby Baker name bracket">
+<meta property="og:description" content="32 names, one baby. Fill out your bracket and guess the name.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#1d2129;--bar:#12294a;--red:#c8102e;--blue:#1f5fbf;--girl:#e8559f;--boy:#2599d6;--page:#edeff2;--line:#dde1e6;--dim:#5d6672;--ok:#17743f;--w:1360px}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:112px}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif}
+h1,h2,.big{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,3.4vw,40px)}h2{font-size:26px}p{margin:0}
+.band{padding:16px max(16px,calc(50vw - var(--w)/2)) 0}
+button,input{font:inherit}button{cursor:pointer}
+.btn{min-height:44px;padding:8px 24px;border:0;border-radius:99px;background:var(--blue);color:#fff;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.line{background:#fff;color:var(--blue);box-shadow:inset 0 0 0 1px currentColor}.btn:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #6ba4ff;outline-offset:1px}[hidden]{display:none!important}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.card{background:#fff;border-radius:8px;box-shadow:0 1px 3px #1d212926;padding:20px}.lede{margin-top:4px;color:var(--dim)}
+/* One view at a time, chosen by the tabs */
+body:not([data-view=bracket]) .vb,body:not([data-view=scores]) .vs,body:not([data-view=scoring]) .vc{display:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body data-view="bracket">
+
+<style>
+#note{background:#fff8dc;color:var(--dim);padding:8px 16px;text-align:center;font-size:14px}#note button{background:none;border:0;padding:4px;font-weight:700;text-decoration:underline;color:inherit}
+#brandbar{background:#fff;display:flex;align-items:center;gap:8px;height:52px;padding:0 max(16px,calc(50vw - var(--w)/2))}#brandbar svg{width:28px;flex:none}#brandbar b{font:700 21px/1 "Barlow Condensed","Arial Narrow",sans-serif}
+nav{position:sticky;top:0;z-index:6;background:var(--bar);display:flex;justify-content:center;padding:0 8px}
+nav a{flex:1 1 0;max-width:220px;color:#fff;text-decoration:none;font-weight:600;font-size:15px;min-height:46px;display:flex;align-items:center;justify-content:center;text-align:center}nav a:hover{background:#1c3a63}nav a[aria-current]{box-shadow:inset 0 -3px #f07f23}
+.hero>.card{display:flex;justify-content:space-between;align-items:center;gap:24px 40px;padding:20px 24px}.hero p{margin:6px 0 14px;color:var(--dim)}
+#stats{display:flex;flex-wrap:wrap;gap:8px 32px;margin:16px 0 0}#stats dt{font-size:14px;color:var(--dim)}#stats dd{margin:0;font-size:21px}
+.hero #clock{flex:none;width:430px;max-width:100%;padding:9px;border-radius:6px;background:#7a4c20;box-shadow:inset 0 0 0 2px #5b3614}
+#face{position:relative;background:#14261f;border:3px solid #f2ead2;border-radius:5px;padding:9px 14px 10px;text-align:center;color:#f2ead2}
+#face::before,#face::after{content:"";position:absolute;top:8px;width:8px;height:8px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#9b9480 60%,#4a4638);box-shadow:0 124px 0 -1px #9b9480}#face::before{left:8px}#face::after{right:8px}
+.hero #clockl{margin:0 14px 8px;max-width:none;font:700 20px/1.1 "Barlow Condensed","Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.03em;color:#f2ead2}
+#tiles{display:grid;grid-template-columns:1fr 1fr 12px 1fr 12px 1fr;gap:6px;align-items:start}
+#tiles div{font:700 16px/1 "Barlow Condensed","Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.04em}
+#tiles .led{display:flex;justify-content:center;gap:5px;background:#0a0706;border:2px solid #f2ead2;border-radius:3px;padding:7px 5px;margin-bottom:6px}
+.led svg{width:31px;max-width:calc(50% - 3px);height:auto;display:block;overflow:visible}.led path{fill:#2b1210}.led .on{fill:#ff3b22;filter:drop-shadow(0 0 3px #ff3b22aa)}
+.amber path{fill:#2b1e0a}.amber .on{fill:#ffb21e;filter:drop-shadow(0 0 3px #ffb21eaa)}
+#tiles .colon{display:grid;gap:14px;padding-top:21px;justify-content:center}.colon i{width:9px;height:9px;border-radius:50%;background:#ffb21e;box-shadow:0 0 6px #ffb21eaa}
+@media(max-width:420px){#face{padding-inline:8px}#face::before,#face::after{box-shadow:none}#tiles{gap:4px;grid-template-columns:1fr 1fr 9px 1fr 9px 1fr}.hero #clockl{font-size:18px}.colon i{width:7px;height:7px}#tiles .colon{gap:11px;padding-top:18px}}
+@media(max-width:940px){.hero>.card{flex-direction:column;align-items:stretch;padding:16px}}
+</style>
+<div id="note" hidden></div>
+<div id="brandbar"><svg viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(-20 32 32)"><circle cx="32" cy="32" r="29" fill="#f07f23"/><path d="M32 61A29 29 0 0 0 59 21Q56 50 32 61Z" fill="#d9640f"/><g fill="none" stroke="#121416" stroke-width="3"><circle cx="32" cy="32" r="29"/><path d="M32 3V61M3 32H61M12 11Q29 32 12 53M52 11Q35 32 52 53"/></g></g></svg><b id="brand"></b></div>
+<nav aria-label="Pages"><a href="#bracket">My bracket</a><a href="#scores">Standings</a><a href="#scoring">Scoring</a></nav>
+<header class="band hero vb"><div class="card"><div>
+<h1 id="title">Guess Baby Baker's name</h1>
+<p id="sub">Girl or boy? We don't know yet. Pick a winner for every matchup, and your champion is your guess at both the name and the gender.</p>
+<a class="btn" id="cta" href="#bracket">Fill out my bracket</a>
+<dl id="stats"><div><dt id="statl">Entries</dt><dd class="big" id="stat"></dd></div><div><dt>Brackets in</dt><dd class="big" id="count"></dd></div><div><dt>Your champion</dt><dd class="big" id="mych"></dd></div><div><dt>Your points</dt><dd class="big" id="mypts"></dd></div></dl>
+</div><div id="clock" role="timer" hidden><div id="face"><p id="clockl"></p><div id="tiles" aria-hidden="true"></div></div></div></div></header>
+
+<style>
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto;gap:14px;align-items:end;margin-top:16px}
+label{display:grid;gap:5px;font-weight:600}input:not([type=checkbox]){width:100%;min-height:44px;border:1px solid #a7afba;border-radius:4px;padding:6px 12px;background:#fff;color:var(--ink);font-size:16px}
+select{width:100%;min-height:44px;border:1px solid #a7afba;border-radius:4px;padding:6px 12px;background:#fff;color:var(--ink);font:inherit;font-size:16px}#gfl{display:flex;align-items:center;gap:10px;margin-top:14px;max-width:360px}#gfl select{flex:1}
+label.ck{display:flex;align-items:center;gap:10px;min-height:44px}.ck input{width:22px;height:22px;flex:none;accent-color:var(--blue)}
+.msg{margin-top:10px;font-weight:600}.msg:empty{display:none}
+.wt{display:flex;align-items:center;gap:8px}.wt input{flex:1}.wt span{flex:none}.grp{display:grid;gap:5px;font-weight:600}
+#plan{margin:14px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}#plan li{border-top:2px solid var(--bar);padding:8px 0}#plan b{display:block}
+@media(max-width:760px){form{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main>
+<section class="band vb" id="parents" hidden><div class="card"><h2>Parents only</h2>
+<form id="pf"><label>Passcode<input id="pass" type="password" autocomplete="off" required></label><button class="btn">Open</button></form>
+<div id="panel" hidden><p class="lede">In the bracket below, tap the name that survives each matchup. Tap it again to take it back. The first three rounds stay hidden until their reveal dates, so you can mark them early and change them until then. The Final Four stays hidden until the final. <b>The final goes public as soon as you publish it, along with everything before it.</b></p><ul id="plan"></ul>
+<form id="pub"><div class="grp" role="group" aria-label="Birth weight"><span>Birth weight, once the baby is here</span><span class="wt"><input id="blb" type="number" inputmode="numeric" min="1" max="15" step="1" aria-label="Pounds"><span>lb</span><input id="boz" type="number" inputmode="numeric" min="0" max="15" step="1" aria-label="Ounces"><span>oz</span></span></div><label class="ck"><input id="lock" type="checkbox">Close entries</label><button class="btn" id="pubb">Save</button></form></div>
+<p class="msg" id="pmsg" role="status"></p></div></section>
+
+<style>
+#bracket{padding-bottom:24px}.top{justify-content:space-between;margin:10px 0 12px}.top p{color:var(--dim)}
+#tabs{display:none;background:#fff;border-radius:8px;box-shadow:0 1px 3px #1d212926;position:sticky;top:46px;z-index:5}
+#tabs button{border:0;background:none;color:inherit;padding:9px 6px 7px;font-size:14px;text-align:center;line-height:1.35}#tabs button:disabled{cursor:default}#tabs b{display:block;font-size:16px;font-weight:600}#tabs span{display:block;color:var(--dim)}#tabs [aria-pressed=true]{box-shadow:inset 0 -3px var(--blue)}
+#board,#heads{--g:18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,370px) repeat(3,minmax(0,1fr));gap:0 var(--g)}#board{padding-top:10px}
+#heads{background:#fff;border-radius:8px;box-shadow:0 1px 3px #1d212926;position:sticky;top:46px;z-index:5;text-align:center;font-size:14px;line-height:1.35}#heads div{padding:9px 0 8px}#heads b{display:block;font-size:15px;font-weight:600;white-space:nowrap}#heads span{color:var(--dim)}#heads .now{box-shadow:inset 0 -3px var(--blue)}
+#sides{display:flex;justify-content:space-between;margin-bottom:8px;font:700 28px/1 "Barlow Condensed","Arial Narrow",sans-serif}#sides .a{color:var(--girl)}#sides .b{color:var(--boy)}
+.col{display:flex;flex-direction:column}.col h3{display:none}
+#mid{display:grid;grid-template-rows:1fr auto 1fr;gap:12px}#floor{align-self:end}#enter{align-self:start}#semis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cell{flex:1;display:flex;flex-direction:column;justify-content:center;padding:4px 0;position:relative}
+.mc{background:#fff;border-radius:8px;box-shadow:0 1px 3px #1d212933;padding:4px 0 5px;overflow:hidden}
+.slot{width:100%;min-height:28px;border:0;background:none;color:inherit;text-align:left;padding:1px 8px;font-size:15px;font-weight:500;display:flex;align-items:center;gap:5px}
+.slot i{font-style:normal;font-size:13px;color:var(--dim);width:16px;flex:none;text-align:right}.slot span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.slot em{flex:1;height:8px;border-radius:4px;background:#d3d7dc;margin-left:4px}.slot em+u{display:none}
+.slot u{margin-left:auto;flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--blue);display:grid;place-items:center;text-decoration:none;font-size:13px;font-weight:700;line-height:1;color:#fff}
+.slot:disabled{cursor:default}.slot:disabled:not([aria-pressed=true]) u{visibility:hidden}.slot:not(:disabled):hover{background:#f1f5fb}
+.slot[aria-pressed=true]{font-weight:700}.slot[aria-pressed=true] u{background:var(--blue)}.slot[aria-pressed=true] u::after{content:"✓"}
+.slot.ok u{background:var(--ok)!important;border-color:var(--ok)}.slot.bad u{background:var(--red)!important;border-color:var(--red)}.slot.bad u::after{content:"✕"!important}.slot.bad span{text-decoration:line-through;color:var(--dim)}
+.mf{display:flex;justify-content:space-between;font-size:13px;color:var(--dim);padding:1px 8px 0;white-space:nowrap}.mf b{color:var(--ok)}
+/* Final: a gym-floor panel that also holds the tiebreaker and the entry form */
+#floor{border-radius:8px;padding:12px;background:repeating-linear-gradient(90deg,#0000 0 37px,#8a56241f 37px 38px),repeating-linear-gradient(0deg,#0000 0 119px,#8a562433 119px 120px),#dba765;box-shadow:0 1px 3px #1d212933}
+#champ{text-align:center;padding:0 0 10px;font-weight:600}#champ svg{width:44px;display:block;margin:0 auto 4px}#champ .big{font-size:34px;overflow-wrap:anywhere}
+#fin{background:#fff;border-radius:8px;overflow:hidden}#fin .cell{padding:0}#fin .mc{box-shadow:none;border-radius:0}#fin .slot{min-height:38px;font-size:18px}
+#enter{background:#fff;border-radius:8px;box-shadow:0 1px 3px #1d212933;padding:14px 16px 16px}#enter h2{font-size:22px}#ef{grid-template-columns:minmax(0,1fr);margin-top:8px;gap:12px}#enter p{font-size:14px;color:var(--dim)}#enter .msg{color:var(--ink);font-size:15px}#enter a{color:var(--blue)}
+#scale{position:relative;height:64px;margin:0 16px}#scale>*{position:absolute}#track{left:0;right:0;top:30px;height:8px;background:#e3e7ec}#norm{top:30px;height:8px;background:#a9c6ee}
+#scale span{transform:translateX(-50%);font-size:13px;white-space:nowrap}#scale .t{top:42px;color:var(--dim)}#avg{top:2px;font-weight:600}#avg::after{content:"";position:absolute;left:50%;top:21px;width:2px;height:20px;margin-left:-1px;background:var(--ink)}
+#scale #me{top:25px;width:18px;height:18px;border-radius:50%;background:var(--blue);border:3px solid #fff;box-shadow:0 0 0 1px var(--blue)}
+.tools{position:sticky;bottom:0;z-index:6;background:#fff;box-shadow:0 -1px 4px #1d212926;padding:10px max(16px,calc(50vw - var(--w)/2));justify-content:space-between}
+#prog{display:grid;gap:5px;font-size:15px;font-weight:600;width:200px;text-align:center}#meter{height:6px;border-radius:3px;background:#dfe3e8;overflow:hidden}#meter i{display:block;height:100%;width:0;background:var(--blue);transition:width .2s}
+@media(min-width:1200px){.cell::after,.cell::before{content:"";position:absolute;width:calc(var(--g)/2);border:0 dashed #a3abb7}
+.l .cell::after{left:100%;border-right-width:1px}.r .cell::after{right:100%;border-left-width:1px}.cell:nth-of-type(odd)::after{top:50%;height:50%;border-top-width:1px}.cell:nth-of-type(even)::after{bottom:50%;height:50%;border-bottom-width:1px}
+.l .cell::before{right:100%;top:50%;border-top-width:1px}.r .cell::before{left:100%;top:50%;border-top-width:1px}.one .cell::after,#fin .cell::after,#fin .cell::before,.r0 .cell::before{display:none}}
+@media(min-width:1200px) and (max-width:1345px){#board,#heads{--g:14px;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,310px) repeat(3,minmax(0,1fr))}.slot{padding-inline:6px;gap:4px;font-size:14.500px}.slot i{width:14px}.slot u{width:16px;height:16px}.mf{padding-inline:6px}}
+@media(max-width:1199px){#heads,#sides{display:none}#tabs{display:flex;overflow-x:auto}#tabs button{flex:1 0 auto;padding-inline:14px}#board{--g:12px;grid-template-columns:repeat(2,minmax(0,1fr))}#mid,#semis{display:contents}.col.l{grid-column:1}.col.r{grid-column:2}#board [data-r]{grid-row:1}#board [data-r]:not(.on){display:none}
+.col h3{display:block;margin:0 0 6px;font-size:17px;font-weight:700;border-bottom:3px solid var(--girl);padding-bottom:4px}.col.r h3{border-color:var(--boy)}.slot,#fin .slot{min-height:44px;font-size:16px}
+#floor,#enter{grid-column:1/-1;max-width:460px;width:100%;margin:0 auto}#board #enter{grid-row:2;margin-top:12px}}
+@media(max-width:600px){.slot{padding-inline:8px;gap:5px}.mf{padding-inline:8px}.slot em{margin-left:4px}.tools{gap:8px}#prog{width:100%;text-align:left}#edit{width:100%;flex-wrap:nowrap}#edit .btn{padding:8px 10px;font-size:15px;flex:auto;white-space:nowrap}}
+</style>
+<section class="band vb" id="bracket">
+<div class="row top"><div><h2 id="bh">Your bracket</h2><p id="bp"></p></div><button class="btn line" id="back" hidden>Back to standings</button></div>
+<div id="sides"><span class="a">Girl names</span><span class="b">Boy names</span></div><div id="heads"></div>
+<div id="tabs" role="group" aria-label="Rounds"></div>
+<div id="board"></div>
+</section>
+<template id="entry"><div id="enter" data-r="4"><h2 id="eh">Enter your bracket</h2>
+<form id="ef"><div class="grp" role="group" aria-label="Birth weight guess"><span>Tiebreaker: how much will the baby weigh?</span><span class="wt"><input id="plb" type="number" inputmode="numeric" min="1" max="15" step="1" aria-label="Pounds" required><span>lb</span><input id="poz" type="number" inputmode="numeric" min="0" max="15" step="1" aria-label="Ounces" required><span>oz</span></span></div>
+<div><div id="scale" aria-hidden="true"><i id="track"></i><i id="norm"></i><span id="avg">Average</span><span id="me" hidden></span></div>
+<p>The average newborn is about 7 lb 8 oz and 20 inches long. The shaded range is considered normal. <a href="https://uofmhealth.org/health-library/te6295">University of Michigan Health</a></p></div>
+<label>Your name<input id="pname" maxlength="40" autocomplete="name" required></label>
+<label>Group<select id="pgroup" required></select></label><label id="newg" hidden>Name your group<input id="pnew" maxlength="30" autocomplete="off"></label><button class="btn" id="send">Enter bracket</button></form>
+<p class="msg" id="emsg" role="status"></p><p style="margin-top:10px">You can change your picks on this device until entries close<span id="when"></span>.</p></div></template>
+<div class="row tools vb"><div class="row" id="edit"><button class="btn line" id="rand">Fill in the rest</button><button class="btn line" id="undo">Undo</button><button class="btn" id="next">Next round</button></div><div id="prog"><span id="progt" aria-live="polite"></span><div id="meter"><i></i></div></div></div>
+
+<style>
+#results{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:16px;align-items:start;padding-bottom:32px}@media(max-width:900px){#results{grid-template-columns:minmax(0,1fr)}}body:not([data-view=scores]) #results{display:none}
+ol{list-style:none;margin:14px 0 0;padding:0}
+#list li{display:grid;grid-template-columns:36px minmax(0,1.6fr) minmax(0,1fr) 56px 56px;gap:10px;align-items:center;padding:7px 10px;border-bottom:1px solid var(--line)}#list li>:nth-child(n+4){text-align:right}
+#list li.me{background:#eaf1fb}#list li.head{color:var(--dim);font-size:14px;background:#f5f6f8}
+#list .big{font-size:22px}#list small{display:block;font-size:13px;color:var(--dim)}
+#list button{min-height:32px;background:none;border:0;padding:0;font-weight:600;text-align:left;color:var(--blue);overflow-wrap:anywhere;display:block;width:100%}#list button:hover{text-decoration:underline}
+#list.open{columns:2 200px;column-gap:32px}#list.open li{display:block;padding:9px 0;break-inside:avoid}#list.open li.me{font-weight:700;background:none}
+#pops{display:grid;gap:22px;margin-top:16px}#pops:empty{display:none}#pops h3{margin:0;padding-bottom:5px;font-size:16px;font-weight:600;border-bottom:2px solid var(--c)}#pops ol{margin:0}
+#pops li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:4px 8px;align-items:baseline;padding:9px 0}#pops li b{font-weight:600}#pops li.out b{text-decoration:line-through;color:var(--dim)}
+#pops li u{grid-column:2/-1;height:6px;border-radius:3px;background:#e6e9ee;overflow:hidden}#pops li u i{display:block;height:100%;background:var(--c)}#pops li.out u i{opacity:.4}#pops p{font-size:14px;color:var(--dim);margin-top:4px}
+#scoring{padding-bottom:32px}#steps li{display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:10px 0}#steps small{display:block;font-size:14px;color:var(--dim)}#steps .big{font-size:26px}
+@media(max-width:600px){#list li{grid-template-columns:22px minmax(0,1.5fr) minmax(0,1fr) 36px 38px;gap:8px;padding-inline:4px}.card{padding:16px}}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;color:var(--dim);font-size:14px}footer a{color:inherit;padding:10px 0}
+</style>
+<div class="band" id="results"><section class="card" id="scores"><h2 id="sh">Who's playing</h2><p id="sp" class="lede"></p><label id="gfl">Group<select id="gf"></select></label><ol id="list"></ol></section>
+<section class="card" id="popular"><h2>Most popular picks</h2><p id="popp" class="lede"></p><div id="pops"></div></section></div>
+<section class="band vc" id="scoring"><div class="card"><h2>Scoring</h2><p class="lede">Points per correct pick. A perfect bracket scores 800. Ties go to the closest guess at the baby's weight. Seeds are just for show.</p><ol id="steps"></ol></div></section>
+</main>
+<footer class="band" style="padding-block:12px"><span id="foot"></span><a href="#parents" id="plink">Parents</a></footer>
+
+<script>
+/* ===== SETTINGS: the only lines you need to change ===== */
+const API_URL = "https://script.google.com/macros/s/AKfycbzQ-eK6aL-IsEkY5XDKt9OQbKjhBAuAKa669ckZfMsA2ZpLPQ7nfuUcyui0R0xRYZuCzA/exec"; // paste your Google Apps Script web app address here
+const BABY = "Baby Baker";       // shown in the headings
+const LAST_NAME = "Baker";       // used for the announcement at the end
+const GROUPS = ["Baker Family", "Rhoades Family"];   // groups offered to everyone; players can add their own
+/* ======================================================= */
+{
+const PREVIEW_NAMES="Charlotte Ivy Hazel Josephine Nora Violet Amelia June Eleanor Sadie Clara Maeve Evelyn Lucy Alice Rose Theodore Jack Henry Wesley Oliver Miles Samuel August William Leo Owen Everett Benjamin Elliott Thomas Charles".split(" ");
+const ROUNDS=["Round of 32","Sweet Sixteen","Elite Eight","Final Four","Final"],PTS=[10,20,40,80,160],START=[0,16,24,28,30,31],SEED=[1,16,8,9,5,12,4,13,6,11,3,14,7,10,2,15];
+const $=s=>document.getElementById(s),blank=()=>Array(31).fill(null);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const roundOf=m=>m<16?0:m<24?1:m<28?2:m<30?3:4;
+const pair=(p,m)=>m<16?[2*m,2*m+1]:[p[2*(m-16)],p[2*(m-16)+1]];
+const tidy=p=>{for(let m=16;m<31;m++)if(p[m]!=null&&!pair(p,m).includes(p[m]))p[m]=null;return p};
+const randomFill=p=>{for(let m=0;m<31;m++)if(p[m]==null)p[m]=pair(p,m)[Math.random()<.5?0:1];return p};
+const store={get(k,d){try{return JSON.parse(localStorage.getItem("bb-"+k))??d}catch{return d}},set(k,v){try{localStorage.setItem("bb-"+k,JSON.stringify(v))}catch{}}};
+let id=store.get("id");if(!id){id=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,"0")).join("");store.set("id",id)}
+
+/* Talking to the Google Sheet, or a stand-in on this device while API_URL is empty */
+function previewCall(q){
+  const g=store.get("demo3",null)||{results:blank(),oz:null,locked:false,entries:[]};
+  if(q.action=="enter"){if(g.locked)throw Error("Entries are closed.");const e={name:q.name,group:q.group,oz:q.oz,picks:q.picks,mine:true},i=g.entries.findIndex(x=>x.mine);i<0?g.entries.push(e):g.entries[i]=e}
+  if(q.action=="publish"){g.results=q.results;g.oz=q.oz;g.locked=q.locked||q.results.some(r=>r!=null)}
+  store.set("demo3",g);return{ok:true,names:PREVIEW_NAMES,closes:"2027-01-05T00:00:00-06:00",reveals:["2027-02-01T18:00-06:00","2027-02-15T18:00-06:00","2027-03-01T18:00-06:00","2027-03-15T18:00-05:00","2027-04-01T18:00-05:00","2027-04-15T18:00-05:00"].map(Date.parse),plan:g.results,...g,locked:g.locked||Date.now()>=Date.parse("2027-01-05T00:00:00-06:00")}}
+async function call(action,data={}){
+  const q={action,id,...data};if(!API_URL)return previewCall(q);
+  let r;try{r=await(await fetch(API_URL,{method:"POST",body:JSON.stringify(q),signal:AbortSignal.timeout(30000)})).json()}catch{throw Error("Couldn't reach the bracket. Check your connection and try again.")}
+  if(!r.ok)throw Error(r.error);return r}
+
+let S=null,mode="pick",viewing=null,round=0,hist=[],armed=false,pass="",results=blank();
+if(!API_URL&&!store.get("demo3",null))store.set("picks",blank()); // a fresh preview starts empty
+let picks=store.get("picks",blank());if(!Array.isArray(picks)||picks.length!=31)picks=blank();
+const shown=()=>mode=="parents"?results:mode=="view"?viewing.picks:picks;
+const over=()=>S&&S.results[30]!=null;
+
+/* Board: built once, then updated in place so keyboard focus stays put */
+const cell=m=>`<div class="cell"><div class="mc">${[0,1].map(i=>`<button class="slot" data-m="${m}" data-i="${i}"></button>`).join("")}<div class="mf" data-f="${m}"><b></b><span></span></div></div></div>`;
+const col=(r,side)=>{const n=8>>r,s=START[r]+(side=="r"?n:0);return`<div class="col ${side} r${r} ${r==3?"one":""}" data-r="${r}"><h3></h3>${Array.from({length:n},(_,k)=>cell(s+k)).join("")}</div>`};
+$("board").innerHTML=[0,1,2].map(r=>col(r,"l")).join("")+`<div id="mid"><div id="floor" data-r="4"><div id="champ">${document.querySelector("#brandbar svg").outerHTML}<span id="cl"></span><div class="big" id="cn"></div></div><div id="fin">${cell(30)}</div></div><div id="semis">${col(3,"l")+col(3,"r")}</div></div>`+[2,1,0].map(r=>col(r,"r")).join("");
+$("mid").append($("entry").content);
+$("tabs").innerHTML=ROUNDS.map((r,i)=>`<button data-r="${i}"><b>${r}</b><span></span></button>`).join("");
+$("steps").innerHTML=ROUNDS.map((r,i)=>`<li><span class="big">${PTS[i]}</span><span>${r}<small></small></span></li>`).join("");
+const phone=matchMedia("(max-width:1199px)");
+
+function drawBoard(){
+  const p=shown(),can=S&&(mode=="parents"||mode=="pick"&&!S.locked);
+  document.querySelectorAll(".slot").forEach(b=>{const m=+b.dataset.m,v=pair(p,m)[b.dataset.i],on=v!=null&&p[m]===v,res=S?.results[m],judged=mode!="parents"&&on&&res!=null;
+    b.innerHTML=v==null||!S?"<em></em><u></u>":`<i>${SEED[v%16]}</i><span>${esc(S.names[v])}</span><u></u>`;v==null?b.setAttribute("aria-label","Empty"):b.removeAttribute("aria-label");b.disabled=!can||v==null;b.setAttribute("aria-pressed",on);
+    b.className="slot "+(judged?res===v?" ok":" bad":"")});
+  document.querySelectorAll("#board [data-r]").forEach(c=>{const r=+c.dataset.r;c.classList.toggle("on",r==round);const h=c.querySelector("h3");if(h)h.textContent=c.classList.contains("l")?"Girl names":"Boy names"});
+  const todo=ROUNDS.findIndex((x,r)=>p.slice(START[r],START[r+1]).includes(null)),now=phone.matches?round:S?.locked&&mode!="parents"?(over()||nextReveal()<0?4:nextReveal()>>1):todo<0?4:todo;
+  document.querySelectorAll("#tabs button").forEach((b,r)=>{b.setAttribute("aria-pressed",r==now);b.lastChild.innerHTML=!S?"":(r<3?`${central(S.reveals[2*r],MD)} and ${central(S.reveals[2*r+1],MD)}`:r==3?"With the final":"Date TBA")+`<br>${PTS[r]} pts`});
+  if(S)$("heads").innerHTML=[0,1,2,3,2,1,0].map((r,i)=>`<div class="${r==now||r==3&&now==4?"now":""}"><b>${r==3?"Final Four and final":ROUNDS[r]}</b><span>${r==3?`${PTS[3]} and ${PTS[4]} pts, date TBA`:`${central(S.reveals[2*r+(i>3)],MD)}, ${PTS[r]} pts`}</span></div>`).join("");
+  if(S)document.querySelectorAll(".mf").forEach(f=>{const m=+f.dataset.f,r=roundOf(m),k=2*r+(m-START[r]>=(START[r+1]-START[r])/2),w=S.results[m];
+    f.firstChild.textContent=mode!="parents"&&w!=null&&w===p[m]?`+${PTS[r]} pts`:"";f.lastChild.textContent=w!=null?"Revealed":r<3?central(S.reveals[k],{...MD,hour:"numeric"}):r==3?"With the final":"Date TBA"});
+  const n=p.filter(x=>x!=null).length;
+  $("cl").textContent=mode=="parents"?"The name":mode=="view"?viewing.name+"'s champion":"Your champion";
+  $("cn").textContent=p[30]==null||!S?"?":S.names[p[30]];
+  $("meter").firstChild.style.width=n/31*100+"%";$("prog").hidden=mode=="view";document.querySelector(".tools").hidden=!can;
+  $("mych").textContent=S&&picks[30]!=null?S.names[picks[30]]:"Not picked";
+  $("progt").textContent=mode=="parents"?`${n} of 31 winners marked`:mode=="view"?"":`${n}/31 picks made`;
+  if(S&&mode=="parents")$("plan").innerHTML=ROUNDS.map((x,r)=>{const z=START[r+1]-START[r],k=p.slice(START[r],START[r+1]).filter(v=>v!=null).length;return`<li><b>${x}</b>${k} of ${z} marked<br>${r<3?over()?"Public":[0,1].map(i=>`${SIDE[i]}: ${central(S.reveals[2*r+i],{...MD,hour:"numeric",minute:"2-digit"})}`).join("<br>"):over()?"Public":r==3?"Hidden until you publish the final":"You publish this one"}</li>`}).join("");
+  $("pubb").textContent=p[30]!=null&&mode=="parents"&&!over()?"Publish the final":"Save";
+  $("edit").hidden=!can;$("rand").hidden=mode=="parents";$("rand").disabled=n==31;$("undo").disabled=!hist.length;
+  const done=p.slice(START[round],START[round+1]).every(x=>x!=null);
+  $("next").hidden=mode=="parents";$("next").disabled=n<31&&(!phone.matches||!done||round==4);$("next").textContent=n==31||!phone.matches?"Enter bracket":"Next round";
+}
+const outNames=()=>{const out=new Set();S.results.forEach((w,m)=>{if(w!=null)pair(S.results,m).forEach(x=>x!=null&&x!==w&&out.add(x))});return out};
+/* Every bracket sends one girl name and one boy name to the final (matchups 28 and 29). Count those. */
+function drawPopular(){const total=S.entries.length;
+  $("popp").textContent=!S.locked?"The top three girl names and boy names show here once entries close.":total?"The names players sent to the final from each side. Crossed-out names have been knocked out.":"Nobody entered a bracket.";
+  if(!S.locked||!total){$("pops").innerHTML="";return}
+  const out=outNames();$("pops").innerHTML=[28,29].map((m,i)=>{const n={};S.entries.forEach(e=>n[e.picks[m]]=(n[e.picks[m]]||0)+1);
+    const all=Object.entries(n).map(([v,k])=>[+v,k]).sort((a,b)=>b[1]-a[1]||S.names[a[0]].localeCompare(S.names[b[0]])),top=all.slice(0,3),tied=all.slice(3).filter(x=>x[1]==top[2][1]).length;
+    return`<div style="--c:var(--${i?"boy":"girl"})"><h3>${i?"Boy":"Girl"} names</h3><ol>${top.map(([v,k])=>`<li class="${out.has(v)?"out":""}"><span>${1+all.filter(x=>x[1]>k).length}</span><b>${esc(S.names[v])}</b><span>${k} of ${total} (${Math.round(k/total*100)}%)</span><u><i style="width:${k/total*100}%"></i></u></li>`).join("")}</ol>${tied?`<p>${tied} more ${tied==1?"name is":"names are"} tied for ${["first","second","third"][all.filter(x=>x[1]>top[2][1]).length]}.</p>`:""}</div>`}).join("")}
+function score(e){let pts=0,max=0;const out=outNames();
+  e.picks.forEach((v,m)=>{const w=S.results[m],k=PTS[roundOf(m)];if(w!=null){if(w===v)pts+=k}else if(!out.has(v))max+=k});
+  return{...e,pts,max:pts+max,off:S.oz?Math.abs(e.oz-S.oz):0}}
+// The last minute entries are open, in Central time
+const central=(t,o)=>new Date(t).toLocaleString("en-US",{...o,timeZone:"America/Chicago"}),MD={month:"short",day:"numeric"};
+const closeDay=o=>central(Date.parse(S.closes)-6e4,o);
+// Reveals alternate: first round girls, first round boys, second round girls, and so on
+const firstMatch=k=>START[k>>1]+(k&1)*(START[(k>>1)+1]-START[k>>1])/2,SIDE=["Girls","Boys"];
+const nextReveal=()=>S.reveals.findIndex((t,k)=>S.results[firstMatch(k)]==null); // first one players haven't seen, or -1
+const wt=o=>o?`${Math.floor(o/16)} lb ${o%16} oz`:"";
+const readWt=k=>$(k+"lb").value===""?null:+$(k+"lb").value*16+ +$(k+"oz").value;
+const fillWt=(k,o)=>{$(k+"lb").value=o?Math.floor(o/16):"";$(k+"oz").value=o?o%16:""};
+const at=o=>Math.max(0,Math.min(100,(o-64)/128*100))+"%"; // scale runs from 4 to 12 lb
+function drawScale(){const o=readWt("p");$("me").hidden=!o;if(o)$("me").style.left=at(o)}
+
+/* Groups: the ones in SETTINGS plus any that players have made */
+let groupFilter="";
+const groups=()=>{const all=[...GROUPS];S.entries.forEach(e=>{if(e.group&&!all.some(g=>g.toLowerCase()==e.group.toLowerCase()))all.push(e.group)});return all};
+const groupOf=e=>groups().find(g=>g.toLowerCase()==(e.group||"").toLowerCase())||"";
+function options(el,list,value){const html=list.map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join("");if(el.dataset.h!==html){el.dataset.h=html;el.innerHTML=html}el.value=list.some(x=>x[0]===value)?value:list[0][0]}
+function drawGroups(){
+  options($("pgroup"),[["","Choose a group"],...groups().map(g=>[g,g]),["+new","Make your own group"]],$("pgroup").value);
+  $("newg").hidden=$("pgroup").value!="+new";$("pnew").required=!$("newg").hidden;
+  const used=groups().filter(g=>S.entries.some(e=>groupOf(e)==g));if(!used.includes(groupFilter))groupFilter="";
+  options($("gf"),[["",`Everyone (${S.entries.length})`],...used.map(g=>[g,`${g} (${S.entries.filter(e=>groupOf(e)==g).length})`])],groupFilter);$("gfl").hidden=!used.length}
+function draw(){
+  drawBoard();const mine=S?.entries.find(e=>e.mine),open=S&&!S.locked;if(S)queueMicrotask(tick);
+  $("title").textContent=over()?`It's a ${S.results[30]<16?"girl":"boy"}! Meet ${S.names[S.results[30]]} ${LAST_NAME}`:`Guess ${BABY}'s name`;
+  $("foot").textContent=$("brand").textContent=BABY+" name bracket";$("stat").textContent=!S?"…":over()&&S.oz?"Final":over()?"Closed":!S.locked?closeDay(MD):nextReveal()<0?"Date TBA":SIDE[nextReveal()&1]+" "+central(S.reveals[nextReveal()],MD);$("statl").textContent=!S||over()?"Entries":open?"Entries close":nextReveal()<0?"Final reveal":"Next reveal";if(S)document.querySelectorAll("#steps small").forEach((e,r)=>e.textContent=r<3?S.results[firstMatch(2*r+1)]!=null?"Revealed":`Girls ${central(S.reveals[2*r],MD)}, boys ${central(S.reveals[2*r+1],MD)}`:over()?"Revealed":r==3?"Revealed with the final":"Date to be announced");if(S)$("when").textContent=` on ${closeDay({weekday:"long",month:"long",day:"numeric"})} at ${closeDay({hour:"numeric",minute:"2-digit"})} Central`;$("mypts").textContent=mine&&S.locked?score(mine).pts+" of 800":"0 of 800";
+  $("cta").textContent=!S||open?(mine?"Change my bracket":"Fill out my bracket"):"See the standings";$("cta").hash=!S||open?"#bracket":"#scores";
+  $("count").textContent=S?S.entries.length:"…";
+  if(S?.locked&&!over())$("sub").textContent="The brackets are locked. Each round knocks out more names, and the Final Four and final come together to reveal the winner.";
+  if(over())$("sub").textContent=S.oz?`Born at ${wt(S.oz)}. Here's who saw it coming.`:"Here's who saw it coming. The birth weight will settle any ties.";
+  $("bh").textContent=mode=="parents"?"Plan the reveals":mode=="view"?viewing.name+"'s bracket":"Your bracket";
+  $("bp").textContent=mode=="parents"?"Mark who survives each matchup. Players can't see this until each round's date.":mode=="view"?"Green is a correct call. Red is a name that is already out.":!S?"Loading names…":S.locked?(mine?"Entries are closed, so this is final.":"Entries are closed. Open anyone's bracket from the Standings tab."):"One side finds our girl name and the other finds our boy name. The final reveals which one we need.";
+  $("back").hidden=mode!="view";
+  $("parents").hidden=location.hash!="#parents"&&mode!="parents";$("enter").hidden=!open||!$("parents").hidden;
+  $("eh").textContent=mine?"You're in, "+mine.name:"Enter your bracket";$("send").textContent=mine?"Save changes":"Enter bracket";
+  if(!S)return;
+  drawPopular();drawGroups();const shownEntries=S.entries.filter(e=>!groupFilter||groupOf(e)==groupFilter);$("list").className=S.locked?"":"open";
+  if(!S.locked){$("sh").textContent="Who's playing";$("sp").textContent=S.entries.length?"Everyone's picks stay hidden until entries close.":"No brackets yet. Yours could be the first.";
+    $("list").innerHTML=shownEntries.map(e=>`<li class="${e.mine?"me":""}">${esc(e.name)}${e.group?`<small>${esc(groupOf(e))}</small>`:""}</li>`).join("");return}
+  const t=shownEntries.map(score).sort((a,b)=>b.pts-a.pts||a.off-b.off||b.max-a.max||a.name.localeCompare(b.name));
+  $("sh").textContent="Standings";$("sp").textContent="Tap a name to see that bracket. Max is the most points a player can still reach."+(S.oz?" Ties go to the closest weight guess.":"");
+  let rank=0;$("list").innerHTML=`<li class="head"><span>#</span><span>Player</span><span>Champion</span><span>Pts</span><span>Max</span></li>`+t.map((e,i)=>{if(!i||e.pts!=t[i-1].pts||e.off!=t[i-1].off)rank=i+1;
+    return`<li class="${e.mine?"me":""}"><span class="big">${rank}</span><span><button data-n="${esc(e.name)}">${esc(e.name)}</button><small>${e.group?esc(groupOf(e))+", ":""}guessed ${esc(wt(+e.oz))}</small></span><span>${esc(S.names[e.picks[30]])}</span><span class="big">${e.pts}</span><span>${e.max}</span></li>`}).join("")}
+
+const go=x=>$(x).scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
+const show=h=>{if(location.hash=="#"+h)route();else location.hash=h}; // switch tabs
+const keep=()=>{if(mode=="pick")store.set("picks",picks)};
+function setRound(r){round=r;drawBoard()}
+$("board").onclick=e=>{const b=e.target.closest(".slot");if(!b||b.disabled)return;const p=shown(),m=+b.dataset.m,v=pair(p,m)[b.dataset.i];
+  if(p[m]===v&&mode!="parents")return;hist.push([...p]);armed=false;p[m]=p[m]===v?null:v;tidy(p);keep();drawBoard()};
+$("undo").onclick=()=>{const h=hist.pop();if(mode=="parents")results=h;else picks=h;keep();drawBoard()};
+$("rand").onclick=()=>{hist.push([...picks]);randomFill(picks);keep();drawBoard()};
+$("tabs").onclick=e=>{const b=e.target.closest("button");if(b)setRound(+b.dataset.r)};
+$("next").onclick=()=>{if(picks.every(x=>x!=null)){setRound(4);return go("enter")};setRound(Math.min(4,round+1));go("bracket")};
+$("list").onclick=e=>{const n=e.target.dataset.n;if(n==null||mode=="parents")return;viewing=S.entries.find(x=>x.name==n);mode="view";round=0;show("bracket")};
+$("back").onclick=()=>{mode="pick";show("scores")};
+phone.onchange=drawBoard;
+$("norm").style.left=at(88);$("norm").style.right=100-parseFloat(at(160))+"%";$("avg").style.left=at(120);
+$("scale").insertAdjacentHTML("beforeend",[4,6,8,10,12].map(l=>`<span class="t" style="left:${at(l*16)}">${l} lb</span>`).join(""));
+const setGroup=()=>{drawGroups();$("pgroup").value=groupOf(S.entries.find(e=>e.mine));$("pnew").value="";drawGroups()};
+$("pgroup").onchange=()=>{drawGroups();if(!$("newg").hidden)$("pnew").focus()};
+$("gf").onchange=()=>{groupFilter=$("gf").value;draw()};
+$("plb").oninput=$("poz").oninput=drawScale;
+async function busy(form,msg,text,fn){const b=form.querySelector("button");b.disabled=true;$(msg).textContent=text;try{$(msg).textContent=await fn()}catch(e){$(msg).textContent=e.message}b.disabled=false}
+$("ef").onsubmit=e=>{e.preventDefault();const left=picks.filter(x=>x==null).length,own=$("pgroup").value=="+new",typed=$("pnew").value.trim(),group=own?(S?groups().find(g=>g.toLowerCase()==typed.toLowerCase()):"")||typed:$("pgroup").value;
+  if(!S||left){$("emsg").textContent=S?`Your bracket still needs ${left} ${left==1?"pick":"picks"}.`:"The names are still loading.";return}
+  busy(e.target,"emsg","Saving…",async()=>{S=await call("enter",{name:$("pname").value.trim(),group,oz:readWt("p"),picks});setGroup();draw();return`Saved. You're going with ${S.names[picks[30]]}.`})};
+$("pf").onsubmit=e=>{e.preventDefault();busy(e.target,"pmsg","Checking…",async()=>{pass=$("pass").value;const c=await call("check",{pass});S=await call("state");results=[...c.plan];armed=false;hist=[];mode="parents";fillWt("b",S.oz);$("lock").checked=S.locked;$("pf").hidden=true;$("panel").hidden=false;draw();go("parents");return""})};
+$("pub").onsubmit=e=>{e.preventDefault();const last=results[30]!=null&&!over();
+  if(last&&results.includes(null)){$("pmsg").textContent="Mark every earlier matchup before the final.";return}
+  if(last&&!armed){armed=true;$("pmsg").textContent=`This tells everyone right now that it's a ${results[30]<16?"girl":"boy"} named ${S.names[results[30]]}. Press Publish the final again to go ahead.`;return}
+  armed=false;busy(e.target,"pmsg","Saving…",async()=>{S=await call("publish",{pass,results,oz:readWt("b"),locked:$("lock").checked});$("lock").checked=S.locked;draw();if(over())return"Published. Everyone sees it the next time they open the page.";const n=S.reveals.findIndex(t=>Date.now()<t);return n<0?"Saved. The Final Four stays hidden until you publish the final.":`Saved. Next up for players: ${ROUNDS[n>>1]} ${["girl","boy"][n&1]} names on ${central(S.reveals[n],{month:"long",day:"numeric"})}.`})};
+function route(){const h=location.hash.slice(1),v=h=="scores"||h=="scoring"?h:"bracket";
+  if(mode=="parents"&&h!="parents"){mode="pick";hist=[];$("pf").hidden=false;$("panel").hidden=true;$("pass").value="";$("pmsg").textContent=""}
+  if(mode=="view"&&v!="bracket")mode="pick";
+  document.body.dataset.view=v;document.querySelectorAll("nav a").forEach(a=>a.hash=="#"+v?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+  draw();if(h=="parents"||h=="bracket")$(h).scrollIntoView();else scrollTo(0,0)}
+addEventListener("hashchange",route);
+
+/* Countdown to the next thing players are waiting for; fetches it when the time comes */
+let checked=0;
+/* Seven-segment digits: segments in order top, upper right, lower right, bottom, lower left, upper left, middle */
+const SEG=["M5 1H27L22 7H10Z","M29 3V26L26 28L23 25V9Z","M29 54V31L26 29L23 32V48Z","M5 56H27L22 50H10Z","M3 54V31L6 29L9 32V48Z","M3 3V26L6 28L9 25V9Z","M10 25.500H22L25 28.500L22 31.500H10L7 28.500Z"],LIT=[63,6,91,79,102,109,125,7,127,111];
+const led=(c,t)=>`<div><span class="led ${c}">${`<svg viewBox="0 0 32 57">${SEG.map(d=>`<path d="${d}"/>`).join("")}</svg>`.repeat(2)}</span>${t}</div>`,colon='<div class="colon"><i></i><i></i></div>';
+$("tiles").innerHTML=led("","Days")+led("amber","Hours")+colon+led("amber","Min")+colon+led("amber","Sec");
+const digits=[...document.querySelectorAll(".led svg")].map(v=>[...v.children]);
+function setLeds(text){[...text].forEach((ch,i)=>digits[i].forEach((p,b)=>p.classList.toggle("on",ch!=" "&&!!(LIT[ch]>>b&1))))}
+function tick(){
+  if(!S||over()||S.locked&&nextReveal()<0){$("clock").hidden=true;return}
+  const k=nextReveal(),at=S.locked?S.reveals[k]:Date.parse(S.closes),left=Math.max(0,Math.ceil((at-Date.now())/1000));
+  $("clock").hidden=false;
+  $("clockl").textContent=!left?"Any moment now":S.locked?`${ROUNDS[k>>1]} ${k&1?"boy":"girl"} names revealed in`:"Entries close, picks revealed in";
+  const d=Math.min(99,Math.floor(left/86400)),h=Math.floor(left/3600)%24,m=Math.floor(left/60)%60,two=v=>String(v).padStart(2,"0");
+  setLeds(String(d).padStart(2," ")+two(h)+two(m)+two(left%60));
+  $("clock").setAttribute("aria-label",`${$("clockl").textContent} ${d} days ${h} hours ${m} minutes ${left%60} seconds`);
+  if(!left&&Date.now()-checked>6e4&&!document.hidden){checked=Date.now();setTimeout(refresh,1500+Math.random()*4000)}}
+async function refresh(){try{const n=await call("state");S=n;const me=S.entries.find(e=>e.mine);if(me&&S.locked)picks=[...me.picks];draw();tick()}catch{}}
+setInterval(tick,1000);
+async function load(){try{S=await call("state");const me=S.entries.find(e=>e.mine);
+    if(me){setGroup();$("pname").value=me.name;fillWt("p",me.oz);drawScale();if(S.locked||picks.some(x=>x==null))picks=[...me.picks]}
+    if(!API_URL){$("note").hidden=false;$("note").textContent="Preview: nothing leaves this device. Any passcode opens the Parents page, and rounds you save there show right away. ";const b=document.createElement("button");b.textContent="Clear everything";b.onclick=()=>{store.set("demo3",null);store.set("picks",blank());location.hash="";location.reload()};$("note").append(b)}else $("note").hidden=true;draw();tick()}
+  catch(e){$("note").hidden=false;$("note").textContent=e.message+" ";const b=document.createElement("button");b.textContent="Try again";b.onclick=load;$("note").append(b)}}
+document.title=BABY+" name bracket";route();load();
+}
+</script></body></html>
